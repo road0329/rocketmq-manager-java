@@ -1,0 +1,482 @@
+2026-07-12 09:34:46.706 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 127.0.0.1:9876
+2026-07-12 09:34:51.807 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 09:34:51.816 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:34:52.008 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:34:55.331 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:34:55.342 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:35:36.898 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:35:36.940 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:35:39.666 [load-Broker Info] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:35:39.723 [load-Broker Info] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:35:57.629 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:35:57.667 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:35:59.974 [load-Broker Info] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:36:00.024 [load-Broker Info] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:36:04.772 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:36:04.777 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:37:07.397 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:37:07.455 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:37:34.462 [load-Broker Info] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:37:34.503 [load-Broker Info] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:38:19.148 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:38:19.151 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:41:24.654 [JavaFX Application Thread] INFO  c.r.manager.service.RocketMQService - 断开 RocketMQ 连接
+2026-07-12 09:41:24.672 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 09:41:24.673 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 09:46:44.175 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 127.0.0.1:9876
+2026-07-12 09:46:49.280 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 09:46:49.299 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:46:49.499 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:47:00.727 [load-Broker Info] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:47:00.786 [load-Broker Info] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:47:04.924 [load-Broker Config] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 配置: 192.168.3.168:10911
+2026-07-12 09:47:04.980 [load-Broker Config] INFO  c.r.manager.service.RocketMQService - Broker 配置: 59 条
+2026-07-12 09:47:07.259 [load-Broker Metrics] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:47:07.313 [load-Broker Metrics] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:47:10.552 [load-Broker Info] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:47:10.609 [load-Broker Info] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:47:13.088 [load-Broker Metrics] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:47:13.143 [load-Broker Metrics] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:47:19.491 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:47:19.496 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:47:29.019 [load-Topic Config] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: BenchmarkTest
+2026-07-12 09:47:29.055 [load-Topic Config] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 配置: 1024 条
+2026-07-12 09:47:31.436 [load-Route Info] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由信息: BenchmarkTest
+2026-07-12 09:47:31.459 [load-Route Info] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 路由信息: 1 条队列
+2026-07-12 09:47:32.497 [load-Consume Stats] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: BenchmarkTest
+2026-07-12 09:47:32.504 [load-Consume Stats] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 消费统计: 0 条
+2026-07-12 09:47:39.035 [load-Messages] DEBUG c.r.manager.service.RocketMQService - 查询消息: topic=DefaultCluster, beginOffset=0, max=500
+2026-07-12 09:49:46.100 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取 Consumer Group 列表
+2026-07-12 09:49:46.183 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个 Consumer Group
+2026-07-12 09:49:48.716 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取 Consumer Group 列表
+2026-07-12 09:49:48.777 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个 Consumer Group
+2026-07-12 09:49:50.750 [load-Consumer Offsets] DEBUG c.r.manager.service.RocketMQService - 获取 Consumer Group 列表
+2026-07-12 09:49:50.816 [load-Consumer Offsets] INFO  c.r.manager.service.RocketMQService - 获取到 0 个 Consumer Group
+2026-07-12 09:49:54.621 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:49:54.632 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:49:58.071 [load-Messages] DEBUG c.r.manager.service.RocketMQService - 查询消息: topic=RMQ_SYS_ROCKSDB_TRANS_HALF_TOPIC, beginOffset=0, max=500
+2026-07-12 09:49:59.233 [load-Topic Config] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: RMQ_SYS_ROCKSDB_TRANS_HALF_TOPIC
+2026-07-12 09:49:59.245 [load-Topic Config] INFO  c.r.manager.service.RocketMQService - Topic RMQ_SYS_ROCKSDB_TRANS_HALF_TOPIC 配置: 1 条
+2026-07-12 09:49:59.776 [load-Route Info] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由信息: RMQ_SYS_ROCKSDB_TRANS_HALF_TOPIC
+2026-07-12 09:49:59.792 [load-Route Info] INFO  c.r.manager.service.RocketMQService - Topic RMQ_SYS_ROCKSDB_TRANS_HALF_TOPIC 路由信息: 1 条队列
+2026-07-12 09:50:00.208 [load-Consume Stats] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: RMQ_SYS_ROCKSDB_TRANS_HALF_TOPIC
+2026-07-12 09:50:00.214 [load-Consume Stats] INFO  c.r.manager.service.RocketMQService - Topic RMQ_SYS_ROCKSDB_TRANS_HALF_TOPIC 消费统计: 0 条
+2026-07-12 09:50:13.984 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:50:13.991 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:50:15.188 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:50:15.193 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:50:15.424 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:50:15.429 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:50:15.629 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:50:15.631 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:50:24.423 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:50:24.428 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:50:25.136 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取 Consumer Group 列表
+2026-07-12 09:50:25.189 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个 Consumer Group
+2026-07-12 09:50:27.324 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:50:27.328 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:50:32.259 [load-Topic Config] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: OFFSET_MOVED_EVENT
+2026-07-12 09:50:32.264 [load-Topic Config] INFO  c.r.manager.service.RocketMQService - Topic OFFSET_MOVED_EVENT 配置: 1 条
+2026-07-12 09:50:32.933 [load-Route Info] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由信息: OFFSET_MOVED_EVENT
+2026-07-12 09:50:32.936 [load-Route Info] INFO  c.r.manager.service.RocketMQService - Topic OFFSET_MOVED_EVENT 路由信息: 1 条队列
+2026-07-12 09:50:33.969 [load-Consume Stats] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: OFFSET_MOVED_EVENT
+2026-07-12 09:50:33.982 [load-Consume Stats] INFO  c.r.manager.service.RocketMQService - Topic OFFSET_MOVED_EVENT 消费统计: 0 条
+2026-07-12 09:50:38.689 [load-Broker Info] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:50:38.689 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:50:38.741 [load-Broker Info] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:50:38.743 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:50:39.939 [load-Broker Info] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 09:50:40.004 [load-Broker Info] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 09:52:09.368 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 09:52:09.371 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 15 个 Topic
+2026-07-12 09:52:52.279 [load-Consume Stats] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: broker-a (192.168.3.168:10911)
+2026-07-12 09:52:55.672 [load-Consume Stats] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: BenchmarkTest
+2026-07-12 09:52:55.677 [load-Consume Stats] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 消费统计: 0 条
+2026-07-12 09:52:57.550 [load-Route Info] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由信息: BenchmarkTest
+2026-07-12 09:52:57.552 [load-Route Info] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 路由信息: 1 条队列
+2026-07-12 09:52:58.508 [load-Topic Config] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: BenchmarkTest
+2026-07-12 09:52:58.520 [load-Topic Config] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 配置: 1024 条
+2026-07-12 09:53:03.538 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取 Consumer Group 列表
+2026-07-12 09:53:03.601 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个 Consumer Group
+2026-07-12 09:55:09.323 [JavaFX Application Thread] INFO  c.r.manager.service.RocketMQService - 断开 RocketMQ 连接
+2026-07-12 09:55:09.339 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 09:55:09.340 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 10:01:12.675 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 127.0.0.1:9876
+2026-07-12 10:01:17.786 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 10:01:17.800 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:01:17.936 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:01:23.361 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:01:23.363 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:01:24.953 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:24.991 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:25.940 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 配置: 192.168.3.168:10911
+2026-07-12 10:01:25.941 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:25.999 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:28.625 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:28.683 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:29.749 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 配置: 192.168.3.168:10911
+2026-07-12 10:01:29.749 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:29.798 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:30.527 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:01:30.534 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:01:31.344 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:31.394 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:31.937 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 配置: 192.168.3.168:10911
+2026-07-12 10:01:31.937 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:31.990 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:33.215 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:33.277 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:35.645 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 配置: 192.168.3.168:10911
+2026-07-12 10:01:35.645 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:35.699 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:36.526 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:36.568 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:36.979 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 配置: 192.168.3.168:10911
+2026-07-12 10:01:36.979 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:01:37.029 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:01:38.633 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:01:38.638 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 16 个 Topic
+2026-07-12 10:01:45.216 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=BenchmarkTest, max=32
+2026-07-12 10:01:45.219 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic BenchmarkTest 有 1024 个队列
+2026-07-12 10:01:46.319 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 10:09:34.698 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=BenchmarkTest, max=32
+2026-07-12 10:09:34.699 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic BenchmarkTest 有 1024 个队列
+2026-07-12 10:09:35.336 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 10:09:40.301 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 10:09:40.302 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 10:09:40.342 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 10:09:40.342 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 10:22:12.881 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 127.0.0.1:9876
+2026-07-12 10:22:17.985 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 10:22:17.999 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:22:18.125 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:22:26.891 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 10:22:26.982 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 10:22:26.982 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 10:22:27.506 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:22:27.515 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 18 个 Topic
+2026-07-12 10:22:28.081 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:22:28.084 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:22:30.042 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:22:30.048 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:22:31.335 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:22:31.375 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:22:32.329 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:22:32.385 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:22:33.485 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:22:33.524 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:22:34.756 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:22:34.806 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:22:35.886 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:22:35.938 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:22:39.767 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:22:39.821 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:22:41.475 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:22:41.477 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 18 个 Topic
+2026-07-12 10:22:45.560 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=BenchmarkTest, max=32
+2026-07-12 10:22:45.569 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic BenchmarkTest 有 1024 个队列
+2026-07-12 10:22:46.214 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 10:22:51.042 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: DefaultCluster_REPLY_TOPIC
+2026-07-12 10:22:51.051 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic DefaultCluster_REPLY_TOPIC 统计: 1 条队列
+2026-07-12 10:22:53.125 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: %RETRY%rocketmq_manager_pull_1783821677774
+2026-07-12 10:22:53.131 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783821677774 统计: 1 条队列
+2026-07-12 10:22:55.069 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: %RETRY%rocketmq_manager_pull_1783822208368
+2026-07-12 10:22:55.078 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822208368 统计: 1 条队列
+2026-07-12 10:22:56.897 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: BenchmarkTest
+2026-07-12 10:22:56.925 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 统计: 1024 条队列
+2026-07-12 10:23:00.157 [load-路由] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由: BenchmarkTest
+2026-07-12 10:23:00.159 [load-路由] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 路由: 1 条
+2026-07-12 10:23:02.018 [load-消费统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: BenchmarkTest
+2026-07-12 10:23:02.022 [load-消费统计] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 消费统计: 0 条
+2026-07-12 10:23:06.946 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC, max=32
+2026-07-12 10:23:06.948 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 有 1 个队列
+2026-07-12 10:23:06.949 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 10:23:07.505 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC, max=32
+2026-07-12 10:23:07.513 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 有 1 个队列
+2026-07-12 10:23:07.514 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 10:23:07.722 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC, max=32
+2026-07-12 10:23:07.745 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 有 1 个队列
+2026-07-12 10:23:07.746 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 10:23:07.922 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC, max=32
+2026-07-12 10:23:07.929 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 有 1 个队列
+2026-07-12 10:23:07.930 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 10:23:12.651 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:23:12.653 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 18 个 Topic
+2026-07-12 10:23:13.767 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:23:13.769 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 18 个 Topic
+2026-07-12 10:23:15.008 [load-路由] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由: rmq_sys_wheel_timer
+2026-07-12 10:23:15.010 [load-路由] INFO  c.r.manager.service.RocketMQService - Topic rmq_sys_wheel_timer 路由: 1 条
+2026-07-12 10:23:15.823 [load-消费统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: rmq_sys_wheel_timer
+2026-07-12 10:23:15.825 [load-消费统计] INFO  c.r.manager.service.RocketMQService - Topic rmq_sys_wheel_timer 消费统计: 0 条
+2026-07-12 10:23:30.165 [load-客户端] DEBUG c.r.manager.service.RocketMQService - 获取消费组客户端: RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC
+2026-07-12 10:23:30.165 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 10:23:30.167 [load-客户端] WARN  c.r.manager.service.RocketMQService - 获取消费组 RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 客户端失败: CODE: 17  DESC: No topic route info in name server for the topic: %RETRY%RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC
+See https://rocketmq.apache.org/docs/bestPractice/06FAQ for further details.
+2026-07-12 10:23:30.167 [load-客户端] INFO  c.r.manager.service.RocketMQService - 消费组 RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 客户端: 0 个
+2026-07-12 10:23:30.205 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 10:23:30.205 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 10:23:31.103 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:23:31.104 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 18 个 Topic
+2026-07-12 10:23:36.188 [load-客户端] DEBUG c.r.manager.service.RocketMQService - 获取消费组客户端: RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC
+2026-07-12 10:23:36.188 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 10:23:36.189 [load-客户端] WARN  c.r.manager.service.RocketMQService - 获取消费组 RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 客户端失败: CODE: 17  DESC: No topic route info in name server for the topic: %RETRY%RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC
+See https://rocketmq.apache.org/docs/bestPractice/06FAQ for further details.
+2026-07-12 10:23:36.189 [load-客户端] INFO  c.r.manager.service.RocketMQService - 消费组 RMQ_SYS_ROCKSDB_TRANS_OP_HALF_TOPIC 客户端: 0 个
+2026-07-12 10:23:36.231 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 10:23:36.231 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 10:23:37.111 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:23:37.113 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 18 个 Topic
+2026-07-12 10:23:38.370 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:23:38.371 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:23:38.373 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:23:38.374 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:23:42.395 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 10:23:42.395 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 10:23:42.402 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 10:23:42.402 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 10:24:17.666 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 172.18.107.231:9876
+2026-07-12 10:24:17.670 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 10:24:17.672 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:24:20.674 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 10:24:20.684 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 10:24:23.676 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 10:32:30.589 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 172.18.107.231:9876
+2026-07-12 10:32:35.679 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 10:32:35.691 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:32:38.779 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 10:32:38.779 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 10:32:47.837 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:32:48.599 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 10:32:50.840 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 10:32:56.847 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: connect to 172.18.107.231:9876 failed
+2026-07-12 10:32:56.848 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 10:32:56.849 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 10:34:11.135 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 127.0.0.1:9876
+2026-07-12 10:34:11.140 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 10:34:11.142 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:34:11.224 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:34:14.084 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:34:14.088 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 19 个 Topic
+2026-07-12 10:34:16.002 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:34:16.003 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:34:16.004 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:34:16.004 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:34:16.919 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: %RETRY%rocketmq_manager_pull_1783823651138
+2026-07-12 10:34:18.820 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:34:18.820 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:34:18.822 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:34:18.822 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:34:19.685 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:34:19.737 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:34:21.045 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 10:34:21.050 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 10:34:21.537 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:34:21.591 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:34:21.905 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 10:34:21.950 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 10:34:24.158 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 10:34:24.162 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 19 个 Topic
+2026-07-12 10:34:25.746 [load-客户端] DEBUG c.r.manager.service.RocketMQService - 获取消费组客户端: broker-a (192.168.3.168:10911)
+2026-07-12 10:34:25.746 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 10:34:25.749 [load-客户端] WARN  c.r.manager.service.RocketMQService - 获取消费组 broker-a (192.168.3.168:10911) 客户端失败: CODE: 17  DESC: No topic route info in name server for the topic: %RETRY%broker-a (192.168.3.168:10911)
+See https://rocketmq.apache.org/docs/bestPractice/06FAQ for further details.
+2026-07-12 10:34:25.749 [load-客户端] INFO  c.r.manager.service.RocketMQService - 消费组 broker-a (192.168.3.168:10911) 客户端: 0 个
+2026-07-12 10:34:25.780 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 10:34:25.780 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 10:34:30.804 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 10:34:30.804 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 10:34:30.814 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 10:34:30.814 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 11:30:01.474 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 172.18.107.231:9876
+2026-07-12 11:30:06.585 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 11:30:06.599 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:30:09.652 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 11:30:09.652 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[172.18.107.231:9876] result: true
+2026-07-12 11:30:13.717 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 127.0.0.1:9876
+2026-07-12 11:30:13.722 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 11:30:13.729 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:30:13.816 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:30:15.411 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:30:15.413 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:30:16.493 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:30:16.536 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:30:17.851 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:30:17.915 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:30:25.662 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:30:25.712 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:30:32.151 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:30:32.153 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:30:36.312 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:30:36.317 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 20 个 Topic
+2026-07-12 11:30:48.080 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=BenchmarkTest, max=32
+2026-07-12 11:30:48.083 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic BenchmarkTest 有 1024 个队列
+2026-07-12 11:30:48.698 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 11:30:52.153 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=BenchmarkTest, max=32
+2026-07-12 11:30:52.155 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic BenchmarkTest 有 1024 个队列
+2026-07-12 11:30:52.585 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 11:30:54.910 [load-消息] DEBUG c.r.manager.service.RocketMQService - 拉取消息: topic=%RETRY%rocketmq_manager_pull_1783822208368, max=32
+2026-07-12 11:30:54.911 [load-消息] DEBUG c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822208368 有 1 个队列
+2026-07-12 11:30:54.919 [load-消息] INFO  c.r.manager.service.RocketMQService - 拉取到 0 条消息
+2026-07-12 11:30:56.950 [load-消费统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: %RETRY%rocketmq_manager_pull_1783822208368
+2026-07-12 11:30:56.964 [load-消费统计] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822208368 消费统计: 0 条
+2026-07-12 11:30:57.581 [load-路由] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由: %RETRY%rocketmq_manager_pull_1783822208368
+2026-07-12 11:30:57.587 [load-路由] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822208368 路由: 1 条
+2026-07-12 11:30:58.437 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: %RETRY%rocketmq_manager_pull_1783822208368
+2026-07-12 11:30:58.437 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: %RETRY%rocketmq_manager_pull_1783822208368
+2026-07-12 11:30:58.445 [load-配置] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822208368 统计: 1 条队列
+2026-07-12 11:30:58.881 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: %RETRY%rocketmq_manager_pull_1783822208368
+2026-07-12 11:30:58.889 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822208368 统计: 1 条队列
+2026-07-12 11:31:00.620 [load-客户端] DEBUG c.r.manager.service.RocketMQService - 获取消费组客户端: %RETRY%rocketmq_manager_pull_1783822208368
+2026-07-12 11:31:00.621 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 11:31:00.626 [load-客户端] WARN  c.r.manager.service.RocketMQService - 获取消费组 %RETRY%rocketmq_manager_pull_1783822208368 客户端失败: CODE: 17  DESC: No topic route info in name server for the topic: %RETRY%%RETRY%rocketmq_manager_pull_1783822208368
+See https://rocketmq.apache.org/docs/bestPractice/06FAQ for further details.
+2026-07-12 11:31:00.626 [load-客户端] INFO  c.r.manager.service.RocketMQService - 消费组 %RETRY%rocketmq_manager_pull_1783822208368 客户端: 0 个
+2026-07-12 11:31:00.677 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 11:31:00.678 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 11:31:13.487 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:31:13.488 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:31:13.489 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:31:13.490 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:31:14.808 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:31:14.813 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:31:56.979 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:31:57.024 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:32:08.880 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:32:08.883 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 20 个 Topic
+2026-07-12 11:32:10.882 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:10.892 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822937977 统计: 1 条队列
+2026-07-12 11:32:11.713 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:11.714 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:11.717 [load-配置] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822937977 统计: 1 条队列
+2026-07-12 11:32:12.208 [load-路由] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:12.213 [load-路由] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822937977 路由: 1 条
+2026-07-12 11:32:12.699 [load-消费统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:12.708 [load-消费统计] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822937977 消费统计: 0 条
+2026-07-12 11:32:13.977 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:13.977 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:13.983 [load-配置] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822937977 统计: 1 条队列
+2026-07-12 11:32:14.722 [load-路由] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由: %RETRY%rocketmq_manager_pull_1783822937977
+2026-07-12 11:32:14.723 [load-路由] INFO  c.r.manager.service.RocketMQService - Topic %RETRY%rocketmq_manager_pull_1783822937977 路由: 1 条
+2026-07-12 11:32:25.116 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:32:25.117 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:32:25.118 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:32:25.118 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:32:26.064 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:32:26.066 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:32:27.222 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:32:27.263 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:32:27.745 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:32:27.793 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:32:42.965 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:32:42.966 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 20 个 Topic
+2026-07-12 11:33:05.179 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:33:05.180 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:33:05.181 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:33:05.181 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:36:21.073 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 11:36:21.074 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 11:36:21.077 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 11:36:21.077 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 11:45:52.027 [connect] INFO  c.r.manager.service.RocketMQService - 连接 RocketMQ NameServer: 127.0.0.1:9876
+2026-07-12 11:45:57.143 [connect] INFO  c.r.manager.service.RocketMQService - RocketMQ 连接成功
+2026-07-12 11:45:57.157 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:45:57.250 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:45:59.398 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:45:59.417 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 22 个 Topic
+2026-07-12 11:46:06.236 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 11:46:06.310 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 11:46:06.311 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 11:46:08.125 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 11:46:08.212 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 11:46:08.212 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 11:46:08.675 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:46:08.676 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 22 个 Topic
+2026-07-12 11:46:09.420 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:46:09.422 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:46:11.116 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:46:11.122 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:46:12.027 [load-运行指标] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:46:12.090 [load-运行指标] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:46:12.925 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 运行时信息: 192.168.3.168:10911
+2026-07-12 11:46:12.981 [load-配置] INFO  c.r.manager.service.RocketMQService - Broker 192.168.3.168:10911 运行时指标: 59 项
+2026-07-12 11:46:14.673 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:46:14.676 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 22 个 Topic
+2026-07-12 11:46:17.346 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: BenchmarkTest
+2026-07-12 11:46:17.377 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 统计: 1024 条队列
+2026-07-12 11:46:17.929 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: BenchmarkTest
+2026-07-12 11:46:17.930 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: BenchmarkTest
+2026-07-12 11:46:17.940 [load-配置] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 统计: 1024 条队列
+2026-07-12 11:46:18.381 [load-路由] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由: BenchmarkTest
+2026-07-12 11:46:18.383 [load-路由] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 路由: 1 条
+2026-07-12 11:46:18.821 [load-消费统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: BenchmarkTest
+2026-07-12 11:46:18.823 [load-消费统计] INFO  c.r.manager.service.RocketMQService - Topic BenchmarkTest 消费统计: 0 条
+2026-07-12 11:46:21.610 [load-客户端] DEBUG c.r.manager.service.RocketMQService - 获取消费组客户端: BenchmarkTest
+2026-07-12 11:46:21.611 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 11:46:21.614 [load-客户端] WARN  c.r.manager.service.RocketMQService - 获取消费组 BenchmarkTest 客户端失败: CODE: 17  DESC: No topic route info in name server for the topic: %RETRY%BenchmarkTest
+See https://rocketmq.apache.org/docs/bestPractice/06FAQ for further details.
+2026-07-12 11:46:21.614 [load-客户端] INFO  c.r.manager.service.RocketMQService - 消费组 BenchmarkTest 客户端: 0 个
+2026-07-12 11:46:21.663 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 11:46:21.663 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 11:46:29.119 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:46:29.121 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 22 个 Topic
+2026-07-12 11:46:29.626 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:46:29.627 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:46:29.633 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:46:29.633 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:46:31.173 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:46:31.175 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:46:33.086 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:46:33.090 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 22 个 Topic
+2026-07-12 11:46:35.625 [load-队列统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: DefaultCluster
+2026-07-12 11:46:35.631 [load-队列统计] INFO  c.r.manager.service.RocketMQService - Topic DefaultCluster 统计: 16 条队列
+2026-07-12 11:47:09.708 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 配置: DefaultCluster
+2026-07-12 11:47:09.708 [load-配置] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 统计: DefaultCluster
+2026-07-12 11:47:09.750 [load-配置] INFO  c.r.manager.service.RocketMQService - Topic DefaultCluster 统计: 16 条队列
+2026-07-12 11:47:12.883 [load-路由] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 路由: DefaultCluster
+2026-07-12 11:47:12.892 [load-路由] INFO  c.r.manager.service.RocketMQService - Topic DefaultCluster 路由: 1 条
+2026-07-12 11:47:15.259 [load-消费统计] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 消费统计: DefaultCluster
+2026-07-12 11:47:15.267 [load-消费统计] INFO  c.r.manager.service.RocketMQService - Topic DefaultCluster 消费统计: 0 条
+2026-07-12 11:47:19.061 [load-客户端] DEBUG c.r.manager.service.RocketMQService - 获取消费组客户端: DefaultCluster
+2026-07-12 11:47:19.062 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 11:47:19.067 [load-客户端] WARN  c.r.manager.service.RocketMQService - 获取消费组 DefaultCluster 客户端失败: CODE: 17  DESC: No topic route info in name server for the topic: %RETRY%DefaultCluster
+See https://rocketmq.apache.org/docs/bestPractice/06FAQ for further details.
+2026-07-12 11:47:19.067 [load-客户端] INFO  c.r.manager.service.RocketMQService - 消费组 DefaultCluster 客户端: 0 个
+2026-07-12 11:47:19.157 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 11:47:19.157 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 11:48:31.923 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:48:31.924 [load-Brokers] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:48:31.926 [load-Brokers] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:48:31.927 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:48:33.109 [load-基本信息] DEBUG c.r.manager.service.RocketMQService - 获取 Broker 列表
+2026-07-12 11:48:33.110 [load-基本信息] INFO  c.r.manager.service.RocketMQService - 获取到 1 个 Broker
+2026-07-12 11:48:39.597 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:48:39.600 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 23 个 Topic
+2026-07-12 11:48:41.980 [load-客户端] DEBUG c.r.manager.service.RocketMQService - 获取消费组客户端: broker-a (192.168.3.168:10911)
+2026-07-12 11:48:41.981 [load-Consumers] DEBUG c.r.manager.service.RocketMQService - 获取消费组列表
+2026-07-12 11:48:41.983 [load-客户端] WARN  c.r.manager.service.RocketMQService - 获取消费组 broker-a (192.168.3.168:10911) 客户端失败: CODE: 17  DESC: No topic route info in name server for the topic: %RETRY%broker-a (192.168.3.168:10911)
+See https://rocketmq.apache.org/docs/bestPractice/06FAQ for further details.
+2026-07-12 11:48:41.983 [load-客户端] INFO  c.r.manager.service.RocketMQService - 消费组 broker-a (192.168.3.168:10911) 客户端: 0 个
+2026-07-12 11:48:42.045 [load-Consumers] WARN  c.r.manager.service.RocketMQService - 通过 SubscriptionGroup 获取消费组失败: CODE: 3  DESC:  request type 201 not supported BROKER: 127.0.0.1:9876
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/
+2026-07-12 11:48:42.045 [load-Consumers] INFO  c.r.manager.service.RocketMQService - 获取到 0 个消费组
+2026-07-12 11:48:45.503 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:48:45.505 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 23 个 Topic
+2026-07-12 11:48:54.773 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:48:54.774 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 23 个 Topic
+2026-07-12 11:48:55.656 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:48:55.658 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 23 个 Topic
+2026-07-12 11:48:56.254 [load-Topics] DEBUG c.r.manager.service.RocketMQService - 获取 Topic 列表
+2026-07-12 11:48:56.257 [load-Topics] INFO  c.r.manager.service.RocketMQService - 获取到 23 个 Topic
+2026-07-12 11:58:50.500 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 11:58:50.500 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
+2026-07-12 11:58:50.516 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-07-12 11:58:50.516 [NettyClientSelector_1] INFO  RocketmqRemoting - closeChannel: close the connection to remote address[192.168.3.168:10911] result: true
