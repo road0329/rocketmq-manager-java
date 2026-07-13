@@ -136,17 +136,18 @@ cat > "$LAUNCHER" << 'LAUNCHER_EOF'
 
 # 解析 .app bundle 路径
 APP_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-JAVA_DIR="$APP_ROOT/Contents/Java"
-PLUGINS_DIR="$APP_ROOT/Contents/PlugIns"
+JAVA_DIR="$APP_ROOT/Java"
+PLUGINS_DIR="$APP_ROOT/PlugIns"
 
 # ── 查找 Java ───────────────────────────────
 find_java() {
-    # 1) 检查 .app 内嵌 JRE
+    # 1) 检查 .app 内嵌 JRE (标准位置: Contents/PlugIns/jre)
     if [ -x "$PLUGINS_DIR/jre/bin/java" ]; then
         echo "$PLUGINS_DIR/jre/bin/java"; return
     fi
-    if [ -x "$APP_ROOT/Contents/jre/bin/java" ]; then
-        echo "$APP_ROOT/Contents/jre/bin/java"; return
+    # 2) 检查 .app 内嵌 JRE (备用位置: Contents/jre)
+    if [ -x "$APP_ROOT/jre/bin/java" ]; then
+        echo "$APP_ROOT/jre/bin/java"; return
     fi
     # 2) 检查 JAVA_HOME
     if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
