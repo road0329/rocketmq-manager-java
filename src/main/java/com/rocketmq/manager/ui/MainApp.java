@@ -374,7 +374,19 @@ public class MainApp extends Application {
         ".scroll-bar:vertical .thumb { -fx-background-color: #cbd5e1; -fx-background-radius: 3; }",
         ".scroll-bar:vertical .thumb:hover { -fx-background-color: #94a3b8; }",
         ".scroll-bar:vertical .track { -fx-background-color: transparent; }",
-        ".scroll-bar:vertical .increment-button, .scroll-bar:vertical .decrement-button { -fx-pref-height: 0; -fx-opacity: 0; }"
+        ".scroll-bar:vertical .increment-button, .scroll-bar:vertical .decrement-button { -fx-pref-height: 0; -fx-opacity: 0; }",
+
+        // ─── Dialog 弹窗 ────────────────────
+        ".dialog-pane { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; }",
+        ".dialog-pane .header-panel { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; }",
+        ".dialog-pane .header-panel .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }",
+        ".dialog-pane .content { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; }",
+        ".dialog-pane .content .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-text-fill: #334155; }",
+        ".dialog-pane .button-bar .button { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: 500; -fx-background-radius: 10; -fx-padding: 0 16px; -fx-pref-height: 38px; }",
+        ".dialog-pane .button-bar .button:default { -fx-background-color: #0f766e; -fx-text-fill: white; }",
+        ".dialog-pane .button-bar .button:default:hover { -fx-background-color: #115e59; }",
+        ".dialog-pane .button-bar .button:not(:default) { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-border-color: #e2e8f0; -fx-border-width: 1.5; }",
+        ".dialog-pane .button-bar .button:not(:default):hover { -fx-border-color: #cbd5e1; }"
     );
 
     // ═══ 启动 ═══
