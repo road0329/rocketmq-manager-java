@@ -2073,6 +2073,77 @@ public class MainApp extends Application {
             }
         });
 
+        // ─── 表格右键菜单 → 复制单元格 ──
+        ContextMenu tableCtxMenu = new ContextMenu();
+        MenuItem copyCellItem = new MenuItem("复制单元格内容");
+        MenuItem copyRowIdItem = new MenuItem("复制 MsgId");
+        MenuItem copyRowBodyItem = new MenuItem("复制消息体");
+        MenuItem copyRowAllItem = new MenuItem("复制整行(所有列)");
+        tableCtxMenu.getItems().addAll(copyCellItem, copyRowIdItem, copyRowBodyItem, copyRowAllItem);
+
+        // 右键时记住鼠标所在的列名
+        final String[] hoveredCol = {null};
+        msgTable.setOnMousePressed(e -> {
+            if (e.isSecondaryButtonDown()) {
+                hoveredCol[0] = null;
+                // 找到鼠标所在列
+                for (TableColumn<Map<String,Object>,?> col : msgTable.getColumns()) {
+                    if (col.isVisible()) {
+                        double colStart = 0;
+                        for (TableColumn<Map<String,Object>,?> c : msgTable.getColumns()) {
+                            if (c == col) break;
+                            if (c.isVisible()) colStart += c.getWidth();
+                        }
+                        double colEnd = colStart + col.getWidth();
+                        if (e.getX() >= colStart && e.getX() < colEnd) {
+                            hoveredCol[0] = col.getText();
+                            break;
+                        }
+                    }
+                }
+            }
+        });
+
+        copyCellItem.setOnAction(ev -> {
+            String colName = hoveredCol[0];
+            Map<String,Object> row = msgTable.getSelectionModel().getSelectedItem();
+            if (row != null && colName != null && row.containsKey(colName)) {
+                javafx.scene.input.ClipboardContent cc = new javafx.scene.input.ClipboardContent(); cc.putString(String.valueOf(row.get(colName)));
+                javafx.scene.input.Clipboard.getSystemClipboard().setContent(cc);
+                bottomStatusBar.setText("已复制 " + colName + ": " + String.valueOf(row.get(colName)));
+            }
+        });
+        copyRowIdItem.setOnAction(ev -> {
+            Map<String,Object> row = msgTable.getSelectionModel().getSelectedItem();
+            if (row != null && row.containsKey("msgId")) {
+                javafx.scene.input.ClipboardContent cc = new javafx.scene.input.ClipboardContent(); cc.putString(String.valueOf(row.get("msgId")));
+                javafx.scene.input.Clipboard.getSystemClipboard().setContent(cc);
+                bottomStatusBar.setText("已复制 MsgId: " + String.valueOf(row.get("msgId")));
+            }
+        });
+        copyRowBodyItem.setOnAction(ev -> {
+            Map<String,Object> row = msgTable.getSelectionModel().getSelectedItem();
+            if (row != null && row.containsKey("body")) {
+                javafx.scene.input.ClipboardContent cc = new javafx.scene.input.ClipboardContent(); cc.putString(String.valueOf(row.get("body")));
+                javafx.scene.input.Clipboard.getSystemClipboard().setContent(cc);
+                bottomStatusBar.setText("已复制消息体");
+            }
+        });
+        copyRowAllItem.setOnAction(ev -> {
+            Map<String,Object> row = msgTable.getSelectionModel().getSelectedItem();
+            if (row != null) {
+                StringBuilder sb = new StringBuilder();
+                for (TableColumn<Map<String,Object>,?> col : msgTable.getColumns()) {
+                    String key = col.getText();
+                    if (row.containsKey(key)) sb.append(key).append(": ").append(String.valueOf(row.get(key))).append("\n");
+                }
+                javafx.scene.input.ClipboardContent cc = new javafx.scene.input.ClipboardContent(); cc.putString(sb.toString());
+                javafx.scene.input.Clipboard.getSystemClipboard().setContent(cc);
+                bottomStatusBar.setText("已复制整行所有列");
+            }
+        });
+        msgTable.setContextMenu(tableCtxMenu);
+
         play.setOnAction(e -> {
             if (currentSelectedItem.isEmpty()) return;
             RadioButton selected = (RadioButton) rg.getSelectedToggle();
