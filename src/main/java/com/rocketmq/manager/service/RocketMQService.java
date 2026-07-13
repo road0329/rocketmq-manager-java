@@ -160,6 +160,20 @@ public class RocketMQService {
         }
 
         log.info("RocketMQ 连接成功");
+
+        // 后台预热 PullConsumer（首次 start() 需 10-15 秒，提前启动避免用户点"加载"时卡住）
+        Thread preWarmPull = new Thread(() -> {
+            try {
+                ensurePullConsumer();
+                if (pullConsumer != null) {
+                    log.info("PullConsumer 预热完成");
+                }
+            } catch (Exception e) {
+                log.warn("PullConsumer 预热失败: {}", e.getMessage());
+            }
+        }, "prewarm-pull");
+        preWarmPull.setDaemon(true);
+        preWarmPull.start();
     }
 
     public void disconnect() {

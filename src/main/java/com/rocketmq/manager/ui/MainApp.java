@@ -1281,8 +1281,14 @@ public class MainApp extends Application {
             if (r.get() != ButtonType.OK) return;
             skipBtn.setDisable(true);
             loadData("跳过堆积", () -> {
-                String msg = service.skipAccumulation(group);
-                Platform.runLater(() -> { skipBtn.setDisable(false); bottomStatusBar.setText(msg); refreshCurrentTab(); });
+                try {
+                    String msg = service.skipAccumulation(group);
+                    Platform.runLater(() -> { bottomStatusBar.setText(msg); refreshCurrentTab(); });
+                } catch (Exception ex) {
+                    Platform.runLater(() -> bottomStatusBar.setText("跳过堆积失败: " + ex.getMessage()));
+                } finally {
+                    Platform.runLater(() -> skipBtn.setDisable(false));
+                }
             });
         });
 
@@ -1301,8 +1307,14 @@ public class MainApp extends Application {
             try { targetOffset = Long.parseLong(result.get().trim()); } catch (NumberFormatException ex) { bottomStatusBar.setText("无效的位点数字"); return; }
             resetOffsetBtn.setDisable(true);
             loadData("重置位点", () -> {
-                String msg = service.resetOffsetByQueue(group, targetOffset);
-                Platform.runLater(() -> { resetOffsetBtn.setDisable(false); bottomStatusBar.setText(msg); refreshCurrentTab(); });
+                try {
+                    String msg = service.resetOffsetByQueue(group, targetOffset);
+                    Platform.runLater(() -> { bottomStatusBar.setText(msg); refreshCurrentTab(); });
+                } catch (Exception ex) {
+                    Platform.runLater(() -> bottomStatusBar.setText("重置位点失败: " + ex.getMessage()));
+                } finally {
+                    Platform.runLater(() -> resetOffsetBtn.setDisable(false));
+                }
             });
         });
 
@@ -1322,8 +1334,14 @@ public class MainApp extends Application {
             catch (Exception ex) { bottomStatusBar.setText("时间格式错误，请使用 yyyy-MM-dd HH:mm:ss"); return; }
             resetTimeBtn.setDisable(true);
             loadData("重置时间戳", () -> {
-                String msg = service.resetOffsetByTimestamp(group, timestamp);
-                Platform.runLater(() -> { resetTimeBtn.setDisable(false); bottomStatusBar.setText(msg); refreshCurrentTab(); });
+                try {
+                    String msg = service.resetOffsetByTimestamp(group, timestamp);
+                    Platform.runLater(() -> { bottomStatusBar.setText(msg); refreshCurrentTab(); });
+                } catch (Exception ex) {
+                    Platform.runLater(() -> bottomStatusBar.setText("重置时间戳失败: " + ex.getMessage()));
+                } finally {
+                    Platform.runLater(() -> resetTimeBtn.setDisable(false));
+                }
             });
         });
 
@@ -1821,13 +1839,18 @@ public class MainApp extends Application {
             if (topic.isEmpty()) return;
             queryBtn.setDisable(true);
             loadData("生产者", () -> {
-                List<Map<String,Object>> producers = service.getTopicProducers(groupName, topic);
-                Platform.runLater(() -> {
-                    queryBtn.setDisable(false);
-                    tabOriginalData.put("topic_producer", producers);
-                    table.getItems().setAll(producers);
-                    bottomStatusBar.setText("生产者: " + producers.size() + " 个客户端");
-                });
+                try {
+                    List<Map<String,Object>> producers = service.getTopicProducers(groupName, topic);
+                    Platform.runLater(() -> {
+                        tabOriginalData.put("topic_producer", producers);
+                        table.getItems().setAll(producers);
+                        bottomStatusBar.setText("生产者: " + producers.size() + " 个客户端");
+                    });
+                } catch (Exception ex) {
+                    Platform.runLater(() -> bottomStatusBar.setText("查询生产者失败: " + ex.getMessage()));
+                } finally {
+                    Platform.runLater(() -> queryBtn.setDisable(false));
+                }
             });
         });
 
@@ -1894,17 +1917,28 @@ public class MainApp extends Application {
             if (currentSelectedItem.isEmpty()) return;
             final int max = Integer.parseInt(maxBox.getValue());
             play.setDisable(true);
+            bottomStatusBar.setText("正在拉取消息...");
             loadData("消息", () -> {
-                List<Map<String,Object>> msgs = service.pullMessages(currentSelectedItem, max);
-                msgData.clear(); msgData.addAll(msgs);
-                List<String> ids = new ArrayList<>();
-                for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
-                Platform.runLater(() -> {
-                    msgList.getItems().setAll(ids);
-                    play.setDisable(false);
-                    if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, m1,m2,m3,m4); }
-                    bottomStatusBar.setText("消息数: " + msgs.size());
-                });
+                try {
+                    List<Map<String,Object>> msgs = service.pullMessages(currentSelectedItem, max);
+                    msgData.clear(); msgData.addAll(msgs);
+                    List<String> ids = new ArrayList<>();
+                    for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
+                    Platform.runLater(() -> {
+                        msgList.getItems().setAll(ids);
+                        if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, m1,m2,m3,m4); }
+                        bottomStatusBar.setText("消息数: " + msgs.size());
+                    });
+                } catch (Exception ex) {
+                    Platform.runLater(() -> {
+                        msgList.getItems().clear();
+                        msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage()));
+                        bottomStatusBar.setText("消息加载失败: " + ex.getMessage());
+                    });
+                } finally {
+                    // 无论成功失败，必须恢复按钮
+                    Platform.runLater(() -> play.setDisable(false));
+                }
             });
         });
         clear.setOnAction(e -> { msgList.getItems().clear(); msgData.clear(); jsonArea.clear(); });
