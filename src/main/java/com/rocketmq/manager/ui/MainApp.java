@@ -314,7 +314,11 @@ public class MainApp extends Application {
         ".table-view .column-header .label { -fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold; -fx-alignment: CENTER-LEFT; -fx-padding: 0 16px; }",
         ".table-view .table-row-cell { -fx-cell-size: 40px; -fx-text-fill: #334155; -fx-font-size: 13px; }",
         ".table-view .table-row-cell:odd { -fx-background-color: #f8fafc; }",
-        ".table-view .table-row-cell:selected { -fx-background-color: #f0fdfa; }",
+        ".table-view .table-row-cell:selected { -fx-background-color: #0d9488; -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:selected .table-cell { -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:focused { -fx-background-color: #0d9488; -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:selected:focused { -fx-background-color: #0f766e; -fx-text-fill: #ffffff; }",
+        ".table-view .table-cell:focused { -fx-background-color: transparent; -fx-text-fill: inherit; }",
         ".table-view .table-cell { -fx-padding: 0 16px; -fx-alignment: CENTER-LEFT; }",
         ".table-view .placeholder .label { -fx-text-fill: #cbd5e1; -fx-font-size: 14px; }",
 
