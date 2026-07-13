@@ -1914,12 +1914,55 @@ public class MainApp extends Application {
         Region ts = new Region(); HBox.setHgrow(ts, Priority.ALWAYS);
         Label maxL = new Label("最大条数:"); maxL.setStyle("-fx-text-fill: " + N_400 + "; -fx-font-size: 12px;");
         ComboBox<String> maxBox = new ComboBox<>(); maxBox.getItems().addAll("32","50","100","500"); maxBox.setValue("32"); maxBox.getStyleClass().add("combo-box");
-        toolbar.getChildren().addAll(play, clear, sep, rEar, rLat, rOff, rTime, rId, rKey, ts, maxL, maxBox);
+        final boolean[] isTableMode = {false}; // false=列表模式, true=表格模式
+        Button viewToggle = new Button("\u2500 表格"); viewToggle.getStyleClass().add("btn-tool");
+        toolbar.getChildren().addAll(play, clear, sep, rEar, rLat, rOff, rTime, rId, rKey, ts, maxL, maxBox, viewToggle);
         box.getChildren().add(toolbar);
 
-        // 消息列表 + 详情
+        // ─── 消息列表 + 消息表格 ──────────
         SplitPane split = new SplitPane(); split.setOrientation(javafx.geometry.Orientation.HORIZONTAL); split.setDividerPositions(0.35);
         ListView<String> msgList = new ListView<>(); msgList.getStyleClass().add("msg-list"); msgList.setPlaceholder(new Label("点击「加载」按钮获取消息"));
+
+        // ─── 消息表格 ────────────────────
+        TableView<Map<String,Object>> msgTable = new TableView<>(); msgTable.getStyleClass().add("table-view"); msgTable.setPlaceholder(new Label("点击「加载」按钮获取消息"));
+        String[] msgCols = {"msgId","brokerName","queueId","queueOffset","body","bodySize","storeTimestamp","keys","tags"};
+        for (int i = 0; i < msgCols.length; i++) {
+            String c = msgCols[i];
+            String header;
+            switch (c) {
+                case "msgId": header = "MessageId"; break;
+                case "brokerName": header = "BrokerName"; break;
+                case "queueId": header = "QueueId"; break;
+                case "queueOffset": header = "QueueOffset"; break;
+                case "body": header = "MessageBody"; break;
+                case "bodySize": header = "BodySize"; break;
+                case "storeTimestamp": header = "StoreTimestamp"; break;
+                case "keys": header = "Keys"; break;
+                case "tags": header = "Tags"; break;
+                default: header = c;
+            }
+            TableColumn<Map<String,Object>,String> col = new TableColumn<>(header);
+            col.setCellValueFactory(d -> {
+                Object val = d.getValue().get(c);
+                if (c.equals("storeTimestamp") && val instanceof Long) {
+                    return new SimpleStringProperty(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date((long)val)));
+                }
+                if (c.equals("bodySize") && val instanceof Number) {
+                    return new SimpleStringProperty(val.toString());
+                }
+                return new SimpleStringProperty(val != null ? val.toString() : "");
+            });
+            if (c.equals("msgId")) { col.setPrefWidth(180); }
+            else if (c.equals("body")) { col.setPrefWidth(260); }
+            else if (c.equals("storeTimestamp")) { col.setPrefWidth(140); }
+            else if (c.equals("brokerName")) { col.setPrefWidth(100); }
+            else { col.setPrefWidth(80); }
+            msgTable.getColumns().add(col);
+        }
+
+        // StackPane 包裹列表和表格，切换显示
+        StackPane listStack = new StackPane(msgList, msgTable);
+        msgTable.setVisible(false); msgTable.setManaged(false);
 
         VBox detailBox = new VBox();
         HBox fmtBar = new HBox(8); fmtBar.setPadding(new Insets(8,12,8,12)); fmtBar.setAlignment(Pos.CENTER_LEFT);
@@ -1999,8 +2042,32 @@ public class MainApp extends Application {
             }
         });
 
-        split.getItems().addAll(msgList, detailBox);
+        split.getItems().addAll(listStack, detailBox);
         VBox.setVgrow(split, Priority.ALWAYS); box.getChildren().add(split);
+
+        // ─── 视图切换按钮动作 ────────────
+        viewToggle.setOnAction(ev -> {
+            isTableMode[0] = !isTableMode[0];
+            if (isTableMode[0]) {
+                msgList.setVisible(false); msgList.setManaged(false);
+                msgTable.setVisible(true); msgTable.setManaged(true);
+                viewToggle.setText("\u2500 列表");
+                // 表格模式下不再显示详情区 SplitPane 改为全宽表格
+                split.getItems().setAll(listStack);
+            } else {
+                msgTable.setVisible(false); msgTable.setManaged(false);
+                msgList.setVisible(true); msgList.setManaged(true);
+                viewToggle.setText("\u2500 表格");
+                split.getItems().setAll(listStack, detailBox);
+            }
+        });
+
+        // ─── 表格选中行 → 详情 ────────────
+        msgTable.getSelectionModel().selectedItemProperty().addListener((obs, ov, row) -> {
+            if (row != null) {
+                showMsg(row, jsonArea, fmtBox.getValue(), m1, m2, m3, m4);
+            }
+        });
 
         play.setOnAction(e -> {
             if (currentSelectedItem.isEmpty()) return;
@@ -2032,11 +2099,12 @@ public class MainApp extends Application {
                         for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
+                            msgTable.getItems().setAll(msgs);
                             if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                             bottomStatusBar.setText("Offset " + offsetVal + " → 消息数: " + msgs.size());
                         });
                     } catch (Exception ex) {
-                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage())); bottomStatusBar.setText("消息加载失败: " + ex.getMessage()); });
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgTable.getItems().clear(); msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage())); bottomStatusBar.setText("消息加载失败: " + ex.getMessage()); });
                     } finally { Platform.runLater(() -> play.setDisable(false)); }
                 });
                 return;
@@ -2084,12 +2152,13 @@ public class MainApp extends Application {
                         for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
+                            msgTable.getItems().setAll(msgs);
                             if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                             bottomStatusBar.setText(sdf.format(new Date(tsVal)) + " → 消息数: " + msgs.size());
                         });
                     } catch (Exception ex) {
-                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage())); bottomStatusBar.setText("消息加载失败: " + ex.getMessage()); });
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgTable.getItems().clear(); msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage())); bottomStatusBar.setText("消息加载失败: " + ex.getMessage()); });
                     } finally { Platform.runLater(() -> play.setDisable(false)); }
                 });
                 return;
@@ -2120,6 +2189,7 @@ public class MainApp extends Application {
                             msgData.clear(); msgData.addAll(Collections.singletonList(found));
                             Platform.runLater(() -> {
                                 msgList.getItems().setAll(msgId);
+                                msgTable.getItems().setAll(msgData);
                                 msgList.getSelectionModel().select(0);
                                 showMsg(found, jsonArea, fmtBox.getValue(), m1,m2,m3,m4);
                                 bottomStatusBar.setText("找到消息: " + msgId);
@@ -2127,12 +2197,13 @@ public class MainApp extends Application {
                         } else {
                             Platform.runLater(() -> {
                                 msgList.getItems().clear();
+                                msgTable.getItems().clear();
                                 msgList.setPlaceholder(new Label("未找到消息: " + msgId));
                                 bottomStatusBar.setText("未找到消息");
                             });
                         }
                     } catch (Exception ex) {
-                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("查找失败: " + ex.getMessage())); bottomStatusBar.setText("查找失败: " + ex.getMessage()); });
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgTable.getItems().clear(); msgList.setPlaceholder(new Label("查找失败: " + ex.getMessage())); bottomStatusBar.setText("查找失败: " + ex.getMessage()); });
                     } finally { Platform.runLater(() -> play.setDisable(false)); }
                 });
                 return;
@@ -2158,11 +2229,12 @@ public class MainApp extends Application {
                         for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
+                            msgTable.getItems().setAll(msgs);
                             if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                             bottomStatusBar.setText("Key " + msgKey + " → 消息数: " + msgs.size());
                         });
                     } catch (Exception ex) {
-                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("查找失败: " + ex.getMessage())); bottomStatusBar.setText("查找失败: " + ex.getMessage()); });
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgTable.getItems().clear(); msgList.setPlaceholder(new Label("查找失败: " + ex.getMessage())); bottomStatusBar.setText("查找失败: " + ex.getMessage()); });
                     } finally { Platform.runLater(() -> play.setDisable(false)); }
                 });
                 return;
@@ -2180,12 +2252,14 @@ public class MainApp extends Application {
                     for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
                     Platform.runLater(() -> {
                         msgList.getItems().setAll(ids);
+                        msgTable.getItems().setAll(msgs);
                         if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                         bottomStatusBar.setText(mode + " → 消息数: " + msgs.size());
                     });
                 } catch (Exception ex) {
                     Platform.runLater(() -> {
                         msgList.getItems().clear();
+                        msgTable.getItems().clear();
                         msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage()));
                         bottomStatusBar.setText("消息加载失败: " + ex.getMessage());
                     });
@@ -2195,7 +2269,7 @@ public class MainApp extends Application {
                 }
             });
         });
-        clear.setOnAction(e -> { msgList.getItems().clear(); msgData.clear(); jsonArea.clear(); });
+        clear.setOnAction(e -> { msgList.getItems().clear(); msgTable.getItems().clear(); msgData.clear(); jsonArea.clear(); });
         msgList.getSelectionModel().selectedItemProperty().addListener((o,ov,v) -> { if (v != null) for (Map<String,Object> m : msgData) if (v.equals(String.valueOf(m.get("msgId")))) { showMsg(m, jsonArea, fmtBox.getValue(), m1,m2,m3,m4); break; } });
 
         tab.setContent(box);
