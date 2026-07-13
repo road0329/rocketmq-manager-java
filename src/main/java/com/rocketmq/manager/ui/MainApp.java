@@ -41,6 +41,7 @@ public class MainApp extends Application {
 
     private RocketMQService service = new RocketMQService();
     private Stage primaryStage;
+    private String cssUrl; // Dialog 弹窗共享 CSS URL
 
     // ═══ 设计令牌 — Design Tokens ═══
     // 主色 · Teal
@@ -396,7 +397,8 @@ public class MainApp extends Application {
             java.io.File cssFile = java.io.File.createTempFile("rocketmq-manager", ".css");
             cssFile.deleteOnExit();
             java.nio.file.Files.write(cssFile.toPath(), CSS.getBytes("UTF-8"));
-            scene.getStylesheets().add(cssFile.toURI().toURL().toString());
+            cssUrl = cssFile.toURI().toURL().toString();
+            scene.getStylesheets().add(cssUrl);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -1310,7 +1312,7 @@ public class MainApp extends Application {
             String group = currentSelectedItem;
             if (group.isEmpty()) return;
             TextInputDialog dlg = new TextInputDialog("0");
-            dlg.initOwner(primaryStage);
+            styleDialog(dlg);
             dlg.setTitle("重置偏移量");
             dlg.setHeaderText("重置消费组 \"" + group + "\" 的偏移量（队列位点）");
             dlg.setContentText("请输入目标位点:");
@@ -1337,7 +1339,7 @@ public class MainApp extends Application {
             String group = currentSelectedItem;
             if (group.isEmpty()) return;
             TextInputDialog dlg = new TextInputDialog();
-            dlg.initOwner(primaryStage);
+            styleDialog(dlg);
             dlg.setTitle("重置偏移量");
             dlg.setHeaderText("按时间戳重置消费组 \"" + group + "\" 的偏移量");
             dlg.setContentText("请输入时间 (yyyy-MM-dd HH:mm:ss):");
@@ -1998,7 +2000,7 @@ public class MainApp extends Application {
             // ── Offset: 弹窗输入数字 ──
             if (mode.equals("Offset")) {
                 TextInputDialog dlg = new TextInputDialog("0");
-                dlg.initOwner(primaryStage);
+                styleDialog(dlg);
                 dlg.setTitle("按 Offset 加载");
                 dlg.setHeaderText("输入起始 Offset（数字）");
                 dlg.setContentText("Offset:");
@@ -2031,7 +2033,7 @@ public class MainApp extends Application {
             // ── 时间: 弹窗录入年月日时分秒 ──
             if (mode.equals("时间")) {
                 Dialog<LocalDateTime> dlg = new Dialog<>();
-                dlg.initOwner(primaryStage);
+                styleDialog(dlg);
                 dlg.setTitle("按时间加载");
                 dlg.setHeaderText("选择起始时间，加载该时间之后的消息");
                 VBox dlgBox = new VBox(12); dlgBox.setPadding(new Insets(20));
@@ -2084,7 +2086,7 @@ public class MainApp extends Application {
             // ── 消息ID: 弹窗输入文本 ──
             if (mode.equals("消息ID")) {
                 TextInputDialog dlg = new TextInputDialog();
-                dlg.initOwner(primaryStage);
+                styleDialog(dlg);
                 dlg.setTitle("按消息ID加载");
                 dlg.setHeaderText("输入消息ID，查找该消息详情");
                 dlg.setContentText("消息ID:");
@@ -2127,7 +2129,7 @@ public class MainApp extends Application {
             // ── 消息Key: 弹窗输入文本 ──
             if (mode.equals("消息Key")) {
                 TextInputDialog dlg = new TextInputDialog();
-                dlg.initOwner(primaryStage);
+                styleDialog(dlg);
                 dlg.setTitle("按消息Key加载");
                 dlg.setHeaderText("输入消息Key，在当前主题中搜索");
                 dlg.setContentText("消息Key:");
@@ -2238,9 +2240,15 @@ public class MainApp extends Application {
     // 发送消息对话框
     // ════════════════════════════════════════════════════════════════
 
+    /** 给 Dialog 加载 CSS 和 initOwner，确保弹窗正确显示 */
+    private void styleDialog(Dialog<?> dlg) {
+        dlg.initOwner(primaryStage);
+        if (cssUrl != null) dlg.getDialogPane().getStylesheets().add(cssUrl);
+    }
+
     private void showSendMessageDialog() {
         Dialog<Map<String,String>> dlg = new Dialog<>();
-        dlg.initOwner(primaryStage);
+        styleDialog(dlg);
         dlg.setTitle("发送消息");
         dlg.setHeaderText("向 Topic 发送消息");
 
