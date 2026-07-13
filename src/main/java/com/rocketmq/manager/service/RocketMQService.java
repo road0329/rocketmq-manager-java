@@ -849,8 +849,9 @@ public class RocketMQService {
     // ─── 消息 ─────────────────────────────────
 
     /** 用 PullConsumer 拉取消息 */
-    public List<Map<String, Object>> pullMessages(String topic, int maxNum) throws Exception {
-        log.debug("拉取消息: topic={}, max={}", topic, maxNum);
+    /** 拉取消息 — earliest=true从最早拉, earliest=false从最新拉 */
+    public List<Map<String, Object>> pullMessages(String topic, int maxNum, boolean earliest) throws Exception {
+        log.debug("拉取消息: topic={}, max={}, earliest={}", topic, maxNum, earliest);
         // 延迟初始化 pullConsumer——仅在首次拉取消息时启动
         ensurePullConsumer();
         List<Map<String, Object>> result = new ArrayList<>();
@@ -864,10 +865,18 @@ public class RocketMQService {
 
         for (MessageQueue mq : mqs) {
             if (result.size() >= maxNum) break;
-            long minOffset = pullConsumer.minOffset(mq);
+            long startOffset;
+            if (earliest) {
+                startOffset = pullConsumer.minOffset(mq);
+            } else {
+                // 最新模式: 从 maxOffset - remain 开始，拉最近的消息
+                long maxOffset = pullConsumer.maxOffset(mq);
+                int remain = maxNum - result.size();
+                startOffset = Math.max(pullConsumer.minOffset(mq), maxOffset - remain);
+            }
             int remain = maxNum - result.size();
             try {
-                PullResult pr = pullConsumer.pull(mq, "*", minOffset, Math.min(remain, 32));
+                PullResult pr = pullConsumer.pull(mq, "*", startOffset, Math.min(remain, 32));
                 if (pr.getPullStatus() == PullStatus.FOUND && pr.getMsgFoundList() != null) {
                     for (MessageExt msg : pr.getMsgFoundList()) {
                         Map<String, Object> row = new LinkedHashMap<>();

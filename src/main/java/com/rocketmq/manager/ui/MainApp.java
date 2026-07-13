@@ -1310,6 +1310,7 @@ public class MainApp extends Application {
             String group = currentSelectedItem;
             if (group.isEmpty()) return;
             TextInputDialog dlg = new TextInputDialog("0");
+            dlg.initOwner(primaryStage);
             dlg.setTitle("重置偏移量");
             dlg.setHeaderText("重置消费组 \"" + group + "\" 的偏移量（队列位点）");
             dlg.setContentText("请输入目标位点:");
@@ -1336,6 +1337,7 @@ public class MainApp extends Application {
             String group = currentSelectedItem;
             if (group.isEmpty()) return;
             TextInputDialog dlg = new TextInputDialog();
+            dlg.initOwner(primaryStage);
             dlg.setTitle("重置偏移量");
             dlg.setHeaderText("按时间戳重置消费组 \"" + group + "\" 的偏移量");
             dlg.setContentText("请输入时间 (yyyy-MM-dd HH:mm:ss):");
@@ -1996,6 +1998,7 @@ public class MainApp extends Application {
             // ── Offset: 弹窗输入数字 ──
             if (mode.equals("Offset")) {
                 TextInputDialog dlg = new TextInputDialog("0");
+                dlg.initOwner(primaryStage);
                 dlg.setTitle("按 Offset 加载");
                 dlg.setHeaderText("输入起始 Offset（数字）");
                 dlg.setContentText("Offset:");
@@ -2028,6 +2031,7 @@ public class MainApp extends Application {
             // ── 时间: 弹窗录入年月日时分秒 ──
             if (mode.equals("时间")) {
                 Dialog<LocalDateTime> dlg = new Dialog<>();
+                dlg.initOwner(primaryStage);
                 dlg.setTitle("按时间加载");
                 dlg.setHeaderText("选择起始时间，加载该时间之后的消息");
                 VBox dlgBox = new VBox(12); dlgBox.setPadding(new Insets(20));
@@ -2080,6 +2084,7 @@ public class MainApp extends Application {
             // ── 消息ID: 弹窗输入文本 ──
             if (mode.equals("消息ID")) {
                 TextInputDialog dlg = new TextInputDialog();
+                dlg.initOwner(primaryStage);
                 dlg.setTitle("按消息ID加载");
                 dlg.setHeaderText("输入消息ID，查找该消息详情");
                 dlg.setContentText("消息ID:");
@@ -2122,6 +2127,7 @@ public class MainApp extends Application {
             // ── 消息Key: 弹窗输入文本 ──
             if (mode.equals("消息Key")) {
                 TextInputDialog dlg = new TextInputDialog();
+                dlg.initOwner(primaryStage);
                 dlg.setTitle("按消息Key加载");
                 dlg.setHeaderText("输入消息Key，在当前主题中搜索");
                 dlg.setContentText("消息Key:");
@@ -2149,11 +2155,12 @@ public class MainApp extends Application {
             }
 
             // ── 最早 / 最新: 直接拉取 ──
+            boolean earliest = mode.equals("最早");
             play.setDisable(true);
             bottomStatusBar.setText("正在拉取消息...");
             loadData("消息", () -> {
                 try {
-                    List<Map<String,Object>> msgs = service.pullMessages(currentSelectedItem, max);
+                    List<Map<String,Object>> msgs = service.pullMessages(currentSelectedItem, max, earliest);
                     msgData.clear(); msgData.addAll(msgs);
                     List<String> ids = new ArrayList<>();
                     for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
@@ -2233,6 +2240,7 @@ public class MainApp extends Application {
 
     private void showSendMessageDialog() {
         Dialog<Map<String,String>> dlg = new Dialog<>();
+        dlg.initOwner(primaryStage);
         dlg.setTitle("发送消息");
         dlg.setHeaderText("向 Topic 发送消息");
 
