@@ -2255,7 +2255,7 @@ public class MainApp extends Application {
                 TextInputDialog dlg = new TextInputDialog();
                 styleDialog(dlg);
                 dlg.setTitle("按消息ID加载");
-                dlg.setHeaderText("输入消息ID，查找该消息详情");
+                dlg.setHeaderText("支持 OffsetMsgId 和 UniqueKey 两种格式");
                 dlg.setContentText("消息ID:");
                 dlg.getEditor().getStyleClass().add("text-input");
                 Optional<String> result = dlg.showAndWait();
@@ -2295,7 +2295,7 @@ public class MainApp extends Application {
                 TextInputDialog dlg = new TextInputDialog();
                 styleDialog(dlg);
                 dlg.setTitle("按消息Key加载");
-                dlg.setHeaderText("输入消息Key，在当前主题中搜索");
+                dlg.setHeaderText("输入生产者设置的 Keys 字段值(非 UniqueKey)");
                 dlg.setContentText("消息Key:");
                 dlg.getEditor().getStyleClass().add("text-input");
                 Optional<String> result = dlg.showAndWait();

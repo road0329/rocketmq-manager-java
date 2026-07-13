@@ -956,6 +956,7 @@ public class RocketMQService {
                     for (MessageExt msg : pr.getMsgFoundList()) {
                         Map<String, Object> row = new LinkedHashMap<>();
                         row.put("msgId", msg.getMsgId());
+                        row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
                         row.put("queueId", msg.getQueueId());
                         row.put("queueOffset", msg.getQueueOffset());
                         row.put("tags", msg.getTags() != null ? msg.getTags() : "");
@@ -1001,6 +1002,7 @@ public class RocketMQService {
                         if (msg.getStoreTimestamp() < timestamp) continue;
                         Map<String, Object> row = new LinkedHashMap<>();
                         row.put("msgId", msg.getMsgId());
+                        row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
                         row.put("queueId", msg.getQueueId());
                         row.put("queueOffset", msg.getQueueOffset());
                         row.put("tags", msg.getTags() != null ? msg.getTags() : "");
@@ -1023,31 +1025,56 @@ public class RocketMQService {
         return result;
     }
 
-    /** 按 msgId 查看消息 */
+    /** 按 msgId 查看消息 — 支持两种ID格式(offsetMsgId和UniqueKey) */
     public Map<String, Object> viewMessage(String topic, String msgId) throws Exception {
         log.debug("查看消息: topic={}, msgId={}", topic, msgId);
-        MessageExt msg = admin.viewMessage(topic, msgId);
         Map<String, Object> row = new LinkedHashMap<>();
-        if (msg != null) {
-            row.put("msgId", msg.getMsgId());
-            // admin.viewMessage 返回 MessageClientExt: getMsgId()=UniqueKey, 有 getOffsetMsgId()
-            if (msg instanceof org.apache.rocketmq.common.message.MessageClientExt) {
-                row.put("uniqKey", msg.getMsgId());
-                row.put("offsetMsgId", ((org.apache.rocketmq.common.message.MessageClientExt)msg).getOffsetMsgId());
-            } else {
-                // PullConsumer 返回 MessageExt: getMsgId()=offsetMsgId, UniqueKey在属性中
-                row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
-                row.put("offsetMsgId", msg.getMsgId());
+        try {
+            // admin.viewMessage 内部先尝试按 offsetMsgId 格式解析，失败则按 UniqueKey 查询
+            MessageExt msg = admin.viewMessage(topic, msgId);
+            if (msg != null) {
+                row.put("msgId", msg.getMsgId());
+                if (msg instanceof org.apache.rocketmq.common.message.MessageClientExt) {
+                    row.put("uniqKey", msg.getMsgId());
+                    row.put("offsetMsgId", ((org.apache.rocketmq.common.message.MessageClientExt)msg).getOffsetMsgId());
+                } else {
+                    row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
+                    row.put("offsetMsgId", msg.getMsgId());
+                }
+                row.put("queueId", msg.getQueueId());
+                row.put("queueOffset", msg.getQueueOffset());
+                row.put("tags", msg.getTags());
+                row.put("keys", msg.getKeys());
+                row.put("body", new String(msg.getBody(), "UTF-8"));
+                row.put("bornTimestamp", msg.getBornTimestamp());
+                row.put("storeTimestamp", msg.getStoreTimestamp());
+                return row;
             }
-            row.put("queueId", msg.getQueueId());
-            row.put("queueOffset", msg.getQueueOffset());
-            row.put("tags", msg.getTags());
-            row.put("keys", msg.getKeys());
-            row.put("body", new String(msg.getBody(), "UTF-8"));
-            row.put("bornTimestamp", msg.getBornTimestamp());
-            row.put("storeTimestamp", msg.getStoreTimestamp());
+        } catch (Exception e) {
+            log.warn("admin.viewMessage 直接查找失败: {}", e.getMessage());
         }
-        return row;
+        // Fallback: 如果直接查失败(如offsetMsgId格式不匹配broker)，尝试按 UniqueKey 查询
+        try {
+            long end = System.currentTimeMillis();
+            long begin = end - 30L * 24 * 60 * 60 * 1000;
+            org.apache.rocketmq.client.QueryResult qr = admin.queryMessage(topic, msgId, 1, begin, end);
+            if (qr != null && qr.getMessageList() != null && !qr.getMessageList().isEmpty()) {
+                MessageExt msg = qr.getMessageList().get(0);
+                row.put("msgId", msg.getMsgId());
+                row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
+                row.put("queueId", msg.getQueueId());
+                row.put("queueOffset", msg.getQueueOffset());
+                row.put("tags", msg.getTags());
+                row.put("keys", msg.getKeys());
+                row.put("body", new String(msg.getBody(), "UTF-8"));
+                row.put("bornTimestamp", msg.getBornTimestamp());
+                row.put("storeTimestamp", msg.getStoreTimestamp());
+                return row;
+            }
+        } catch (Exception e2) {
+            log.warn("Fallback UniqueKey 查询也失败: {}", e2.getMessage());
+        }
+        return row; // 返回空 map 表示未找到
     }
 
     /** 按 msgKey 查看消息 — 使用 RocketMQ admin API queryMessageByKey */
@@ -1063,9 +1090,9 @@ public class RocketMQService {
     public List<Map<String, Object>> queryMessagesByKey(String topic, String msgKey) throws Exception {
         log.debug("按Key查询消息: topic={}, key={}", topic, msgKey);
         List<Map<String, Object>> result = new ArrayList<>();
-        // 查询最近 3 天的消息，最多返回 32 条
+        // 查询最近 30 天的消息，最多返回 32 条
         long end = System.currentTimeMillis();
-        long begin = end - 3L * 24 * 60 * 60 * 1000;
+        long begin = end - 30L * 24 * 60 * 60 * 1000;
         org.apache.rocketmq.client.QueryResult qr;
         try {
             qr = admin.queryMessage(topic, msgKey, 32, begin, end);
