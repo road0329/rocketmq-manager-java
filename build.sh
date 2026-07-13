@@ -36,6 +36,7 @@ download_jar netty-all-4.1.65.Final.jar  "https://repo1.maven.org/maven2/io/nett
 download_jar commons-lang3-3.12.0.jar    "https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar"
 download_jar commons-codec-1.15.jar      "https://repo1.maven.org/maven2/commons-codec/commons-codec/1.15/commons-codec-1.15.jar"
 download_jar commons-cli-1.4.jar         "https://repo1.maven.org/maven2/commons-cli/commons-cli/1.4/commons-cli-1.4.jar"
+download_jar commons-validator-1.7.jar   "https://repo1.maven.org/maven2/commons-validator/commons-validator/1.7/commons-validator-1.7.jar"
 download_jar guava-30.1.1-jre.jar        "https://repo1.maven.org/maven2/com/google/guava/guava/30.1.1-jre/guava-30.1.1-jre.jar"
 download_jar gson-2.8.6.jar             "https://repo1.maven.org/maven2/com/google/code/gson/gson/2.8.6/gson-2.8.6.jar"
 download_jar annotations-13.0.jar       "https://repo1.maven.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar"

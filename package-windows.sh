@@ -284,7 +284,7 @@ cat > "$README" << 'README_EOF'
     ├── README.txt                  本说明文件
     └── app/
         ├── rocketmq-manager.jar    主程序
-        └── lib/                    依赖库 (20个jar)
+        └── lib/                    依赖库 (21个jar)
 
 【也可以内嵌 JRE】
 
