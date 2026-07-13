@@ -345,10 +345,10 @@ public class MainApp extends Application {
         ".msg-list .list-cell:hover { -fx-background-color: #f1f5f9; }",
         ".msg-list .list-cell:selected { -fx-background-color: #f0fdfa; -fx-text-fill: #0f766e; }",
         ".radio-btn { -fx-text-fill: #64748b; -fx-font-size: 12px; }",
-        ".radio-btn .radio { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-background-color: #ffffff; -fx-pref-width: 16px; -fx-pref-height: 16px; }",
+        ".radio-btn .radio { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-border-radius: 9; -fx-background-radius: 9; -fx-background-color: #ffffff; -fx-pref-width: 16px; -fx-pref-height: 16px; -fx-padding: 3px; }",
         ".radio-btn:hover .radio { -fx-border-color: #99f6e4; -fx-background-color: #f0fdfa; }",
         ".radio-btn:selected .radio { -fx-background-color: #14b8a6; -fx-border-color: #14b8a6; }",
-        ".radio-btn:selected .dot { -fx-background-color: #ffffff; }",
+        ".radio-btn:selected .dot { -fx-background-color: #ffffff; -fx-pref-width: 6px; -fx-pref-height: 6px; }",
         ".radio-btn:selected { -fx-text-fill: #0f766e; }",
         ".combo-box { -fx-font-size: 12px; -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; }",
 
