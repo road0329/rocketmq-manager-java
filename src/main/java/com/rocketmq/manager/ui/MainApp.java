@@ -1896,7 +1896,8 @@ public class MainApp extends Application {
         HBox fmtBar = new HBox(8); fmtBar.setPadding(new Insets(8,12,8,12)); fmtBar.setAlignment(Pos.CENTER_LEFT);
         fmtBar.setStyle("-fx-background-color: " + N_50 + "; -fx-border-color: " + N_200 + "; -fx-border-width: 0 0 1 0;");
         ComboBox<String> fmtBox = new ComboBox<>(); fmtBox.getItems().addAll("JSON","RAW","XML","HEX"); fmtBox.setValue("JSON"); fmtBox.getStyleClass().add("combo-box");
-        fmtBar.getChildren().addAll(new Label("格式:") {{ setStyle("-fx-text-fill: " + N_400 + "; -fx-font-size: 12px;"); }}, fmtBox, new Region() {{ HBox.setHgrow(this, Priority.ALWAYS); }}, new Button("复制") {{ getStyleClass().add("btn-ghost"); }});
+        Button copyBtn = new Button("复制"); copyBtn.getStyleClass().add("btn-ghost");
+        fmtBar.getChildren().addAll(new Label("格式:") {{ setStyle("-fx-text-fill: " + N_400 + "; -fx-font-size: 12px;"); }}, fmtBox, new Region() {{ HBox.setHgrow(this, Priority.ALWAYS); }}, copyBtn);
         detailBox.getChildren().add(fmtBar);
 
         TextArea jsonArea = new TextArea(); jsonArea.setEditable(false); jsonArea.setWrapText(true);
@@ -1909,10 +1910,69 @@ public class MainApp extends Application {
         metaBar.getChildren().addAll(m1,m2,m3,m4);
         detailBox.getChildren().add(metaBar);
 
+        List<Map<String,Object>> msgData = new ArrayList<>();
+
+        // 右键菜单 — 复制 MsgId
+        ContextMenu msgCtxMenu = new ContextMenu();
+        MenuItem copyMsgIdItem = new MenuItem("复制 MsgId");
+        copyMsgIdItem.setOnAction(ev -> {
+            String selected = msgList.getSelectionModel().getSelectedItem();
+            if (selected != null && !selected.isEmpty()) {
+                javafx.scene.input.Clipboard clipboard = javafx.scene.input.Clipboard.getSystemClipboard();
+                javafx.scene.input.ClipboardContent content = new javafx.scene.input.ClipboardContent();
+                content.putString(selected);
+                clipboard.setContent(content);
+                bottomStatusBar.setText("已复制 MsgId: " + selected);
+            }
+        });
+        MenuItem copyMsgBodyItem = new MenuItem("复制消息内容");
+        copyMsgBodyItem.setOnAction(ev -> {
+            String selectedId = msgList.getSelectionModel().getSelectedItem();
+            if (selectedId != null) {
+                for (Map<String,Object> m : msgData) {
+                    if (selectedId.equals(String.valueOf(m.get("msgId")))) {
+                        String body = String.valueOf(m.get("body"));
+                        javafx.scene.input.Clipboard clipboard = javafx.scene.input.Clipboard.getSystemClipboard();
+                        javafx.scene.input.ClipboardContent content = new javafx.scene.input.ClipboardContent();
+                        content.putString(body);
+                        clipboard.setContent(content);
+                        bottomStatusBar.setText("已复制消息内容 (" + body.length() + " 字符)");
+                        break;
+                    }
+                }
+            }
+        });
+        msgCtxMenu.getItems().addAll(copyMsgIdItem, copyMsgBodyItem);
+        msgList.setContextMenu(msgCtxMenu);
+
+        // 格式切换监听 — 重新渲染当前选中消息
+        fmtBox.valueProperty().addListener((obs, oldFmt, newFmt) -> {
+            String selectedId = msgList.getSelectionModel().getSelectedItem();
+            if (selectedId != null) {
+                for (Map<String,Object> m : msgData) {
+                    if (selectedId.equals(String.valueOf(m.get("msgId")))) {
+                        showMsg(m, jsonArea, newFmt, m1, m2, m3, m4);
+                        break;
+                    }
+                }
+            }
+        });
+
+        // 复制按钮 — 复制详情区内容
+        copyBtn.setOnAction(ev -> {
+            String text = jsonArea.getText();
+            if (text != null && !text.isEmpty()) {
+                javafx.scene.input.Clipboard clipboard = javafx.scene.input.Clipboard.getSystemClipboard();
+                javafx.scene.input.ClipboardContent content = new javafx.scene.input.ClipboardContent();
+                content.putString(text);
+                clipboard.setContent(content);
+                bottomStatusBar.setText("已复制内容到剪贴板");
+            }
+        });
+
         split.getItems().addAll(msgList, detailBox);
         VBox.setVgrow(split, Priority.ALWAYS); box.getChildren().add(split);
 
-        List<Map<String,Object>> msgData = new ArrayList<>();
         play.setOnAction(e -> {
             if (currentSelectedItem.isEmpty()) return;
             final int max = Integer.parseInt(maxBox.getValue());
@@ -1926,7 +1986,7 @@ public class MainApp extends Application {
                     for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
                     Platform.runLater(() -> {
                         msgList.getItems().setAll(ids);
-                        if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, m1,m2,m3,m4); }
+                        if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                         bottomStatusBar.setText("消息数: " + msgs.size());
                     });
                 } catch (Exception ex) {
@@ -1942,15 +2002,51 @@ public class MainApp extends Application {
             });
         });
         clear.setOnAction(e -> { msgList.getItems().clear(); msgData.clear(); jsonArea.clear(); });
-        msgList.getSelectionModel().selectedItemProperty().addListener((o,ov,v) -> { if (v != null) for (Map<String,Object> m : msgData) if (v.equals(String.valueOf(m.get("msgId")))) { showMsg(m, jsonArea, m1,m2,m3,m4); break; } });
+        msgList.getSelectionModel().selectedItemProperty().addListener((o,ov,v) -> { if (v != null) for (Map<String,Object> m : msgData) if (v.equals(String.valueOf(m.get("msgId")))) { showMsg(m, jsonArea, fmtBox.getValue(), m1,m2,m3,m4); break; } });
 
         tab.setContent(box);
         return tab;
     }
 
-    private void showMsg(Map<String,Object> msg, TextArea area, Label m1, Label m2, Label m3, Label m4) {
+    private void showMsg(Map<String,Object> msg, TextArea area, String fmt, Label m1, Label m2, Label m3, Label m4) {
         String body = String.valueOf(msg.get("body"));
-        try { area.setText(com.alibaba.fastjson.JSON.toJSONString(com.alibaba.fastjson.JSON.parseObject(body), true)); } catch (Exception e) { area.setText(body); }
+        switch (fmt) {
+            case "RAW":
+                area.setText(body);
+                break;
+            case "XML":
+                try {
+                    // 尝试格式化 XML
+                    javax.xml.parsers.DocumentBuilderFactory dbf = javax.xml.parsers.DocumentBuilderFactory.newInstance();
+                    dbf.setExpandEntityReferences(false);
+                    javax.xml.parsers.DocumentBuilder db = dbf.newDocumentBuilder();
+                    org.w3c.dom.Document doc = db.parse(new org.xml.sax.InputSource(new java.io.StringReader(body)));
+                    javax.xml.transform.Transformer transformer = javax.xml.transform.TransformerFactory.newInstance().newTransformer();
+                    transformer.setOutputProperty(javax.xml.transform.OutputKeys.INDENT, "yes");
+                    transformer.setOutputProperty(javax.xml.transform.OutputKeys.ENCODING, "UTF-8");
+                    transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
+                    java.io.StringWriter sw = new java.io.StringWriter();
+                    transformer.transform(new javax.xml.transform.dom.DOMSource(doc), new javax.xml.transform.stream.StreamResult(sw));
+                    area.setText(sw.toString());
+                } catch (Exception e) { area.setText(body); }
+                break;
+            case "HEX":
+                try {
+                    byte[] bytes = body.getBytes("UTF-8");
+                    StringBuilder sb = new StringBuilder();
+                    for (int i = 0; i < bytes.length; i++) {
+                        if (i > 0 && i % 16 == 0) sb.append("\n");
+                        else if (i > 0 && i % 8 == 0) sb.append("  ");
+                        else if (i > 0) sb.append(" ");
+                        sb.append(String.format("%02X", bytes[i] & 0xFF));
+                    }
+                    area.setText(sb.toString());
+                } catch (Exception e) { area.setText(body); }
+                break;
+            default: // JSON
+                try { area.setText(com.alibaba.fastjson.JSON.toJSONString(com.alibaba.fastjson.JSON.parseObject(body), true)); } catch (Exception e) { area.setText(body); }
+                break;
+        }
         m1.setText("Broker: " + msg.get("brokerName"));
         m2.setText("QueueId: " + msg.get("queueId"));
         m3.setText("Offset: " + msg.get("queueOffset"));
