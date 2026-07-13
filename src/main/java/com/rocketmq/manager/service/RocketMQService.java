@@ -894,6 +894,92 @@ public class RocketMQService {
         return result;
     }
 
+    /** 按 Offset 拉取消息 — 从指定 offset 开始拉取 maxNum 条 */
+    public List<Map<String, Object>> pullMessagesByOffset(String topic, long offset, int maxNum) throws Exception {
+        log.debug("按Offset拉取: topic={}, offset={}, max={}", topic, offset, maxNum);
+        ensurePullConsumer();
+        List<Map<String, Object>> result = new ArrayList<>();
+        if (pullConsumer == null) { log.warn("PullConsumer 初始化失败"); return result; }
+
+        Set<MessageQueue> mqs = pullConsumer.fetchSubscribeMessageQueues(topic);
+        log.debug("Topic {} 有 {} 个队列", topic, mqs.size());
+
+        for (MessageQueue mq : mqs) {
+            if (result.size() >= maxNum) break;
+            int remain = maxNum - result.size();
+            try {
+                PullResult pr = pullConsumer.pull(mq, "*", offset, Math.min(remain, 32));
+                if (pr.getPullStatus() == PullStatus.FOUND && pr.getMsgFoundList() != null) {
+                    for (MessageExt msg : pr.getMsgFoundList()) {
+                        Map<String, Object> row = new LinkedHashMap<>();
+                        row.put("msgId", msg.getMsgId());
+                        row.put("queueId", msg.getQueueId());
+                        row.put("queueOffset", msg.getQueueOffset());
+                        row.put("tags", msg.getTags() != null ? msg.getTags() : "");
+                        row.put("keys", msg.getKeys() != null ? msg.getKeys() : "");
+                        byte[] body = msg.getBody();
+                        row.put("bodySize", body != null ? body.length : 0);
+                        row.put("body", body != null ? new String(body, "UTF-8") : "");
+                        row.put("bornTimestamp", msg.getBornTimestamp());
+                        row.put("storeTimestamp", msg.getStoreTimestamp());
+                        row.put("brokerName", mq.getBrokerName());
+                        result.add(row);
+                        if (result.size() >= maxNum) break;
+                    }
+                }
+            } catch (Exception e) {
+                log.warn("拉取队列 {} offset {} 失败: {}", mq, offset, e.getMessage());
+            }
+        }
+        log.info("按Offset拉取到 {} 条消息", result.size());
+        return result;
+    }
+
+    /** 按时间戳拉取消息 — 查找 storeTimestamp >= timestamp 的消息 */
+    public List<Map<String, Object>> pullMessagesByTimestamp(String topic, long timestamp, int maxNum) throws Exception {
+        log.debug("按时间拉取: topic={}, timestamp={}, max={}", topic, timestamp, maxNum);
+        ensurePullConsumer();
+        List<Map<String, Object>> result = new ArrayList<>();
+        if (pullConsumer == null) { log.warn("PullConsumer 初始化失败"); return result; }
+
+        Set<MessageQueue> mqs = pullConsumer.fetchSubscribeMessageQueues(topic);
+        log.debug("Topic {} 有 {} 个队列", topic, mqs.size());
+
+        for (MessageQueue mq : mqs) {
+            if (result.size() >= maxNum) break;
+            try {
+                long offsetFromTimestamp = pullConsumer.searchOffset(mq, timestamp);
+                log.debug("队列 {} 时间 {} → offset {}", mq, timestamp, offsetFromTimestamp);
+                int remain = maxNum - result.size();
+                PullResult pr = pullConsumer.pull(mq, "*", offsetFromTimestamp, Math.min(remain, 32));
+                if (pr.getPullStatus() == PullStatus.FOUND && pr.getMsgFoundList() != null) {
+                    for (MessageExt msg : pr.getMsgFoundList()) {
+                        // 只保留 storeTimestamp >= 指定时间 的消息
+                        if (msg.getStoreTimestamp() < timestamp) continue;
+                        Map<String, Object> row = new LinkedHashMap<>();
+                        row.put("msgId", msg.getMsgId());
+                        row.put("queueId", msg.getQueueId());
+                        row.put("queueOffset", msg.getQueueOffset());
+                        row.put("tags", msg.getTags() != null ? msg.getTags() : "");
+                        row.put("keys", msg.getKeys() != null ? msg.getKeys() : "");
+                        byte[] body = msg.getBody();
+                        row.put("bodySize", body != null ? body.length : 0);
+                        row.put("body", body != null ? new String(body, "UTF-8") : "");
+                        row.put("bornTimestamp", msg.getBornTimestamp());
+                        row.put("storeTimestamp", msg.getStoreTimestamp());
+                        row.put("brokerName", mq.getBrokerName());
+                        result.add(row);
+                        if (result.size() >= maxNum) break;
+                    }
+                }
+            } catch (Exception e) {
+                log.warn("按时间拉取队列 {} 失败: {}", mq, e.getMessage());
+            }
+        }
+        log.info("按时间拉取到 {} 条消息", result.size());
+        return result;
+    }
+
     /** 按 msgId 查看消息 */
     public Map<String, Object> viewMessage(String topic, String msgId) throws Exception {
         log.debug("查看消息: topic={}, msgId={}", topic, msgId);

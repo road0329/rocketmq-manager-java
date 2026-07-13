@@ -25,6 +25,9 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
 
 /**
@@ -1891,10 +1894,11 @@ public class MainApp extends Application {
         RadioButton rOff = new RadioButton("Offset"); rOff.setToggleGroup(rg); rOff.getStyleClass().add("radio-btn");
         RadioButton rId = new RadioButton("消息ID"); rId.setToggleGroup(rg); rId.getStyleClass().add("radio-btn");
         RadioButton rKey = new RadioButton("消息Key"); rKey.setToggleGroup(rg); rKey.getStyleClass().add("radio-btn");
+        RadioButton rTime = new RadioButton("时间"); rTime.setToggleGroup(rg); rTime.getStyleClass().add("radio-btn");
         Region ts = new Region(); HBox.setHgrow(ts, Priority.ALWAYS);
         Label maxL = new Label("最大条数:"); maxL.setStyle("-fx-text-fill: " + N_400 + "; -fx-font-size: 12px;");
         ComboBox<String> maxBox = new ComboBox<>(); maxBox.getItems().addAll("32","50","100","500"); maxBox.setValue("32"); maxBox.getStyleClass().add("combo-box");
-        toolbar.getChildren().addAll(play, clear, sep, rEar, rLat, rOff, rId, rKey, ts, maxL, maxBox);
+        toolbar.getChildren().addAll(play, clear, sep, rEar, rLat, rOff, rTime, rId, rKey, ts, maxL, maxBox);
         box.getChildren().add(toolbar);
 
         // 消息列表 + 详情
@@ -1984,7 +1988,167 @@ public class MainApp extends Application {
 
         play.setOnAction(e -> {
             if (currentSelectedItem.isEmpty()) return;
+            RadioButton selected = (RadioButton) rg.getSelectedToggle();
+            if (selected == null) return;
+            String mode = selected.getText();
             final int max = Integer.parseInt(maxBox.getValue());
+
+            // ── Offset: 弹窗输入数字 ──
+            if (mode.equals("Offset")) {
+                TextInputDialog dlg = new TextInputDialog("0");
+                dlg.setTitle("按 Offset 加载");
+                dlg.setHeaderText("输入起始 Offset（数字）");
+                dlg.setContentText("Offset:");
+                dlg.getEditor().getStyleClass().add("text-input");
+                Optional<String> result = dlg.showAndWait();
+                if (!result.isPresent() || result.get().trim().isEmpty()) return;
+                try { Long.parseLong(result.get().trim()); } catch (NumberFormatException nfe) {
+                    bottomStatusBar.setText("Offset 必须是数字"); return;
+                }
+                final long offsetVal = Long.parseLong(result.get().trim());
+                play.setDisable(true);
+                loadData("消息(Offset)", () -> {
+                    try {
+                        List<Map<String,Object>> msgs = service.pullMessagesByOffset(currentSelectedItem, offsetVal, max);
+                        msgData.clear(); msgData.addAll(msgs);
+                        List<String> ids = new ArrayList<>();
+                        for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
+                        Platform.runLater(() -> {
+                            msgList.getItems().setAll(ids);
+                            if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
+                            bottomStatusBar.setText("Offset " + offsetVal + " → 消息数: " + msgs.size());
+                        });
+                    } catch (Exception ex) {
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage())); bottomStatusBar.setText("消息加载失败: " + ex.getMessage()); });
+                    } finally { Platform.runLater(() -> play.setDisable(false)); }
+                });
+                return;
+            }
+
+            // ── 时间: 弹窗录入年月日时分秒 ──
+            if (mode.equals("时间")) {
+                Dialog<LocalDateTime> dlg = new Dialog<>();
+                dlg.setTitle("按时间加载");
+                dlg.setHeaderText("选择起始时间，加载该时间之后的消息");
+                VBox dlgBox = new VBox(12); dlgBox.setPadding(new Insets(20));
+                DatePicker datePicker = new DatePicker();
+                datePicker.setValue(java.time.LocalDate.now());
+                datePicker.setPromptText("选择日期");
+                datePicker.getStyleClass().add("combo-box");
+                HBox timeRow = new HBox(8); timeRow.setAlignment(Pos.CENTER_LEFT);
+                Spinner<Integer> hourSpin = new Spinner<>(0, 23, 0);
+                Spinner<Integer> minSpin = new Spinner<>(0, 59, 0);
+                Spinner<Integer> secSpin = new Spinner<>(0, 59, 0);
+                for (Spinner<Integer> sp : new Spinner[]{hourSpin, minSpin, secSpin}) {
+                    sp.setEditable(true); sp.setPrefWidth(70); sp.getStyleClass().add("combo-box");
+                }
+                timeRow.getChildren().addAll(new Label("时"), hourSpin, new Label("分"), minSpin, new Label("秒"), secSpin);
+                dlgBox.getChildren().addAll(new Label("日期:"), datePicker, new Label("时间:"), timeRow);
+                dlg.getDialogPane().setContent(dlgBox);
+                dlg.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+                dlg.setResultConverter(btn -> {
+                    if (btn == ButtonType.OK) {
+                        java.time.LocalDate d = datePicker.getValue();
+                        if (d == null) return null;
+                        return d.atTime(hourSpin.getValue(), minSpin.getValue(), secSpin.getValue());
+                    }
+                    return null;
+                });
+                Optional<LocalDateTime> result = dlg.showAndWait();
+                if (!result.isPresent() || result.get() == null) return;
+                final long tsVal = result.get().atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli();
+                play.setDisable(true);
+                loadData("消息(时间)", () -> {
+                    try {
+                        List<Map<String,Object>> msgs = service.pullMessagesByTimestamp(currentSelectedItem, tsVal, max);
+                        msgData.clear(); msgData.addAll(msgs);
+                        List<String> ids = new ArrayList<>();
+                        for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
+                        Platform.runLater(() -> {
+                            msgList.getItems().setAll(ids);
+                            if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
+                            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                            bottomStatusBar.setText(sdf.format(new Date(tsVal)) + " → 消息数: " + msgs.size());
+                        });
+                    } catch (Exception ex) {
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("加载失败: " + ex.getMessage())); bottomStatusBar.setText("消息加载失败: " + ex.getMessage()); });
+                    } finally { Platform.runLater(() -> play.setDisable(false)); }
+                });
+                return;
+            }
+
+            // ── 消息ID: 弹窗输入文本 ──
+            if (mode.equals("消息ID")) {
+                TextInputDialog dlg = new TextInputDialog();
+                dlg.setTitle("按消息ID加载");
+                dlg.setHeaderText("输入消息ID，查找该消息详情");
+                dlg.setContentText("消息ID:");
+                dlg.getEditor().getStyleClass().add("text-input");
+                Optional<String> result = dlg.showAndWait();
+                if (!result.isPresent() || result.get().trim().isEmpty()) return;
+                final String msgId = result.get().trim();
+                play.setDisable(true);
+                loadData("消息(ID)", () -> {
+                    try {
+                        Map<String,Object>[] foundRef = new Map[]{null};
+                        // 按 MsgID 需要遍历所有 topic 查找
+                        List<String> topics = service.getTopics();
+                        for (String t : topics) {
+                            try { foundRef[0] = service.viewMessage(t, msgId); if (foundRef[0] != null && !foundRef[0].isEmpty()) break; } catch (Exception ignored) {}
+                        }
+                        final Map<String,Object> found = foundRef[0];
+                        if (found != null && !found.isEmpty()) {
+                            msgData.clear(); msgData.addAll(Collections.singletonList(found));
+                            Platform.runLater(() -> {
+                                msgList.getItems().setAll(msgId);
+                                msgList.getSelectionModel().select(0);
+                                showMsg(found, jsonArea, fmtBox.getValue(), m1,m2,m3,m4);
+                                bottomStatusBar.setText("找到消息: " + msgId);
+                            });
+                        } else {
+                            Platform.runLater(() -> {
+                                msgList.getItems().clear();
+                                msgList.setPlaceholder(new Label("未找到消息: " + msgId));
+                                bottomStatusBar.setText("未找到消息");
+                            });
+                        }
+                    } catch (Exception ex) {
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("查找失败: " + ex.getMessage())); bottomStatusBar.setText("查找失败: " + ex.getMessage()); });
+                    } finally { Platform.runLater(() -> play.setDisable(false)); }
+                });
+                return;
+            }
+
+            // ── 消息Key: 弹窗输入文本 ──
+            if (mode.equals("消息Key")) {
+                TextInputDialog dlg = new TextInputDialog();
+                dlg.setTitle("按消息Key加载");
+                dlg.setHeaderText("输入消息Key，在当前主题中搜索");
+                dlg.setContentText("消息Key:");
+                dlg.getEditor().getStyleClass().add("text-input");
+                Optional<String> result = dlg.showAndWait();
+                if (!result.isPresent() || result.get().trim().isEmpty()) return;
+                final String msgKey = result.get().trim();
+                play.setDisable(true);
+                loadData("消息(Key)", () -> {
+                    try {
+                        List<Map<String,Object>> msgs = service.queryMessagesByKey(currentSelectedItem, msgKey);
+                        msgData.clear(); msgData.addAll(msgs);
+                        List<String> ids = new ArrayList<>();
+                        for (Map<String,Object> m : msgs) ids.add(String.valueOf(m.get("msgId")));
+                        Platform.runLater(() -> {
+                            msgList.getItems().setAll(ids);
+                            if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
+                            bottomStatusBar.setText("Key " + msgKey + " → 消息数: " + msgs.size());
+                        });
+                    } catch (Exception ex) {
+                        Platform.runLater(() -> { msgList.getItems().clear(); msgList.setPlaceholder(new Label("查找失败: " + ex.getMessage())); bottomStatusBar.setText("查找失败: " + ex.getMessage()); });
+                    } finally { Platform.runLater(() -> play.setDisable(false)); }
+                });
+                return;
+            }
+
+            // ── 最早 / 最新: 直接拉取 ──
             play.setDisable(true);
             bottomStatusBar.setText("正在拉取消息...");
             loadData("消息", () -> {
@@ -1996,7 +2160,7 @@ public class MainApp extends Application {
                     Platform.runLater(() -> {
                         msgList.getItems().setAll(ids);
                         if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
-                        bottomStatusBar.setText("消息数: " + msgs.size());
+                        bottomStatusBar.setText(mode + " → 消息数: " + msgs.size());
                     });
                 } catch (Exception ex) {
                     Platform.runLater(() -> {
