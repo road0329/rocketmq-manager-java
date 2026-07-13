@@ -281,13 +281,19 @@ public class MainApp extends Application {
         ".btn-tool:hover { -fx-background-color: #f1f5f9; }",
         ".btn-sm { -fx-pref-height: 32px; -fx-padding: 0 12px; -fx-font-size: 12px; -fx-background-radius: 8; }",
 
-        // ─── 复选框 ──────────────────────────
-        ".check-box { -fx-text-fill: #475569; -fx-font-size: 14px; }",
-        ".check-box .box { -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-background-color: #ffffff; }",
-        ".check-box:selected .box { -fx-background-color: #0f766e; -fx-border-color: #0f766e; }",
-        ".check-filter { -fx-text-fill: #475569; -fx-font-size: 12px; }",
-        ".check-filter .box { -fx-border-color: #cbd5e1; -fx-border-radius: 3; }",
-        ".check-filter:selected .box { -fx-background-color: #0f766e; -fx-border-color: #0f766e; }",
+        // ─── 复选框（轻盈风格）─────────────────
+        ".check-box { -fx-text-fill: #64748b; -fx-font-size: 13px; }",
+        ".check-box .box { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-border-radius: 5; -fx-background-radius: 5; -fx-background-color: #ffffff; -fx-pref-width: 18px; -fx-pref-height: 18px; -fx-padding: 2px; }",
+        ".check-box:hover .box { -fx-border-color: #99f6e4; -fx-background-color: #f0fdfa; }",
+        ".check-box:selected .box { -fx-background-color: #14b8a6; -fx-border-color: #14b8a6; }",
+        ".check-box:selected .mark { -fx-background-color: #ffffff; }",
+        ".check-box:selected { -fx-text-fill: #0f766e; }",
+        ".check-filter { -fx-text-fill: #64748b; -fx-font-size: 12px; }",
+        ".check-filter .box { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-pref-width: 16px; -fx-pref-height: 16px; }",
+        ".check-filter:hover .box { -fx-border-color: #99f6e4; -fx-background-color: #f0fdfa; }",
+        ".check-filter:selected .box { -fx-background-color: #14b8a6; -fx-border-color: #14b8a6; }",
+        ".check-filter:selected .mark { -fx-background-color: #ffffff; }",
+        ".check-filter:selected { -fx-text-fill: #0f766e; }",
 
         // ─── Tab ─────────────────────────────
         ".detail-tabs { -fx-background-color: #ffffff; }",
@@ -338,9 +344,12 @@ public class MainApp extends Application {
         ".msg-list .list-cell { -fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 6px 14px; -fx-cursor: hand; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
         ".msg-list .list-cell:hover { -fx-background-color: #f1f5f9; }",
         ".msg-list .list-cell:selected { -fx-background-color: #f0fdfa; -fx-text-fill: #0f766e; }",
-        ".radio-btn { -fx-text-fill: #475569; -fx-font-size: 12px; }",
-        ".radio-btn .radio { -fx-border-color: #cbd5e1; }",
-        ".radio-btn:selected .radio { -fx-background-color: #0f766e; -fx-border-color: #0f766e; }",
+        ".radio-btn { -fx-text-fill: #64748b; -fx-font-size: 12px; }",
+        ".radio-btn .radio { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-background-color: #ffffff; -fx-pref-width: 16px; -fx-pref-height: 16px; }",
+        ".radio-btn:hover .radio { -fx-border-color: #99f6e4; -fx-background-color: #f0fdfa; }",
+        ".radio-btn:selected .radio { -fx-background-color: #14b8a6; -fx-border-color: #14b8a6; }",
+        ".radio-btn:selected .dot { -fx-background-color: #ffffff; }",
+        ".radio-btn:selected { -fx-text-fill: #0f766e; }",
         ".combo-box { -fx-font-size: 12px; -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; }",
 
         // ─── 状态文本 ────────────────────────
