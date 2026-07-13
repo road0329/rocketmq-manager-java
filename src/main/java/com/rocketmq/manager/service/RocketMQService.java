@@ -863,40 +863,70 @@ public class RocketMQService {
         Set<MessageQueue> mqs = pullConsumer.fetchSubscribeMessageQueues(topic);
         log.debug("Topic {} 有 {} 个队列", topic, mqs.size());
 
-        for (MessageQueue mq : mqs) {
-            if (result.size() >= maxNum) break;
-            long startOffset;
-            if (earliest) {
-                startOffset = pullConsumer.minOffset(mq);
-            } else {
-                // 最新模式: 从 maxOffset - remain 开始，拉最近的消息
+        if (!earliest) {
+            // 最新模式: 从每个队列末尾拉最近的消息，按队列数均匀分配
+            int queueCount = mqs.size();
+            int perQueue = Math.max(1, maxNum / Math.max(1, queueCount));
+            for (MessageQueue mq : mqs) {
+                if (result.size() >= maxNum) break;
                 long maxOffset = pullConsumer.maxOffset(mq);
+                long minOffset = pullConsumer.minOffset(mq);
                 int remain = maxNum - result.size();
-                startOffset = Math.max(pullConsumer.minOffset(mq), maxOffset - remain);
-            }
-            int remain = maxNum - result.size();
-            try {
-                PullResult pr = pullConsumer.pull(mq, "*", startOffset, Math.min(remain, 32));
-                if (pr.getPullStatus() == PullStatus.FOUND && pr.getMsgFoundList() != null) {
-                    for (MessageExt msg : pr.getMsgFoundList()) {
-                        Map<String, Object> row = new LinkedHashMap<>();
-                        row.put("msgId", msg.getMsgId());
-                        row.put("queueId", msg.getQueueId());
-                        row.put("queueOffset", msg.getQueueOffset());
-                        row.put("tags", msg.getTags() != null ? msg.getTags() : "");
-                        row.put("keys", msg.getKeys() != null ? msg.getKeys() : "");
-                        byte[] body = msg.getBody();
-                        row.put("bodySize", body != null ? body.length : 0);
-                        row.put("body", body != null ? new String(body, "UTF-8") : "");
-                        row.put("bornTimestamp", msg.getBornTimestamp());
-                        row.put("storeTimestamp", msg.getStoreTimestamp());
-                        row.put("brokerName", mq.getBrokerName());
-                        result.add(row);
-                        if (result.size() >= maxNum) break;
+                int pullSize = Math.min(Math.min(remain, perQueue), 32);
+                long startOffset = Math.max(minOffset, maxOffset - pullSize);
+                try {
+                    PullResult pr = pullConsumer.pull(mq, "*", startOffset, pullSize);
+                    if (pr.getPullStatus() == PullStatus.FOUND && pr.getMsgFoundList() != null) {
+                        for (MessageExt msg : pr.getMsgFoundList()) {
+                            Map<String, Object> row = new LinkedHashMap<>();
+                            row.put("msgId", msg.getMsgId());
+                            row.put("queueId", msg.getQueueId());
+                            row.put("queueOffset", msg.getQueueOffset());
+                            row.put("tags", msg.getTags() != null ? msg.getTags() : "");
+                            row.put("keys", msg.getKeys() != null ? msg.getKeys() : "");
+                            byte[] body = msg.getBody();
+                            row.put("bodySize", body != null ? body.length : 0);
+                            row.put("body", body != null ? new String(body, "UTF-8") : "");
+                            row.put("bornTimestamp", msg.getBornTimestamp());
+                            row.put("storeTimestamp", msg.getStoreTimestamp());
+                            row.put("brokerName", mq.getBrokerName());
+                            result.add(row);
+                            if (result.size() >= maxNum) break;
+                        }
                     }
+                } catch (Exception e) {
+                    log.warn("拉取队列 {} 失败: {}", mq, e.getMessage());
                 }
-            } catch (Exception e) {
-                log.warn("拉取队列 {} 失败: {}", mq, e.getMessage());
+            }
+        } else {
+            // 最早模式: 从每个队列起始位置依次拉取
+            for (MessageQueue mq : mqs) {
+                if (result.size() >= maxNum) break;
+                long startOffset = pullConsumer.minOffset(mq);
+                int remain = maxNum - result.size();
+                try {
+                    PullResult pr = pullConsumer.pull(mq, "*", startOffset, Math.min(remain, 32));
+                    if (pr.getPullStatus() == PullStatus.FOUND && pr.getMsgFoundList() != null) {
+                        for (MessageExt msg : pr.getMsgFoundList()) {
+                            Map<String, Object> row = new LinkedHashMap<>();
+                            row.put("msgId", msg.getMsgId());
+                            row.put("queueId", msg.getQueueId());
+                            row.put("queueOffset", msg.getQueueOffset());
+                            row.put("tags", msg.getTags() != null ? msg.getTags() : "");
+                            row.put("keys", msg.getKeys() != null ? msg.getKeys() : "");
+                            byte[] body = msg.getBody();
+                            row.put("bodySize", body != null ? body.length : 0);
+                            row.put("body", body != null ? new String(body, "UTF-8") : "");
+                            row.put("bornTimestamp", msg.getBornTimestamp());
+                            row.put("storeTimestamp", msg.getStoreTimestamp());
+                            row.put("brokerName", mq.getBrokerName());
+                            result.add(row);
+                            if (result.size() >= maxNum) break;
+                        }
+                    }
+                } catch (Exception e) {
+                    log.warn("拉取队列 {} 失败: {}", mq, e.getMessage());
+                }
             }
         }
         log.info("拉取到 {} 条消息", result.size());
