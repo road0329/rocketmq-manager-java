@@ -880,6 +880,8 @@ public class RocketMQService {
                         for (MessageExt msg : pr.getMsgFoundList()) {
                             Map<String, Object> row = new LinkedHashMap<>();
                             row.put("msgId", msg.getMsgId());
+                            // MessageExt: getMsgId() 返回 offsetMsgId(物理ID); UniqueKey 通过属性获取
+                            row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
                             row.put("queueId", msg.getQueueId());
                             row.put("queueOffset", msg.getQueueOffset());
                             row.put("tags", msg.getTags() != null ? msg.getTags() : "");
@@ -910,6 +912,8 @@ public class RocketMQService {
                         for (MessageExt msg : pr.getMsgFoundList()) {
                             Map<String, Object> row = new LinkedHashMap<>();
                             row.put("msgId", msg.getMsgId());
+                            // MessageExt: getMsgId() 返回 offsetMsgId(物理ID); UniqueKey 通过属性获取
+                            row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
                             row.put("queueId", msg.getQueueId());
                             row.put("queueOffset", msg.getQueueOffset());
                             row.put("tags", msg.getTags() != null ? msg.getTags() : "");
@@ -1026,6 +1030,15 @@ public class RocketMQService {
         Map<String, Object> row = new LinkedHashMap<>();
         if (msg != null) {
             row.put("msgId", msg.getMsgId());
+            // admin.viewMessage 返回 MessageClientExt: getMsgId()=UniqueKey, 有 getOffsetMsgId()
+            if (msg instanceof org.apache.rocketmq.common.message.MessageClientExt) {
+                row.put("uniqKey", msg.getMsgId());
+                row.put("offsetMsgId", ((org.apache.rocketmq.common.message.MessageClientExt)msg).getOffsetMsgId());
+            } else {
+                // PullConsumer 返回 MessageExt: getMsgId()=offsetMsgId, UniqueKey在属性中
+                row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
+                row.put("offsetMsgId", msg.getMsgId());
+            }
             row.put("queueId", msg.getQueueId());
             row.put("queueOffset", msg.getQueueOffset());
             row.put("tags", msg.getTags());
@@ -1068,6 +1081,7 @@ public class RocketMQService {
             for (MessageExt msg : qr.getMessageList()) {
                 Map<String, Object> row = new LinkedHashMap<>();
                 row.put("msgId", msg.getMsgId());
+                row.put("uniqKey", msg.getProperty("UNIQ_KEY") != null ? msg.getProperty("UNIQ_KEY") : msg.getMsgId());
                 row.put("topic", msg.getTopic());
                 row.put("queueId", msg.getQueueId());
                 row.put("queueOffset", msg.getQueueOffset());

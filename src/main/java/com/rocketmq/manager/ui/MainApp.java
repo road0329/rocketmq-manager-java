@@ -1929,12 +1929,13 @@ public class MainApp extends Application {
 
         // ─── 消息表格 ────────────────────
         TableView<Map<String,Object>> msgTable = new TableView<>(); msgTable.getStyleClass().add("table-view"); msgTable.setPlaceholder(new Label("点击「加载」按钮获取消息"));
-        String[] msgCols = {"msgId","brokerName","queueId","queueOffset","body","bodySize","storeTimestamp","keys","tags"};
+        String[] msgCols = {"msgId","uniqKey","brokerName","queueId","queueOffset","body","bodySize","storeTimestamp","keys","tags"};
         for (int i = 0; i < msgCols.length; i++) {
             String c = msgCols[i];
             String header;
             switch (c) {
-                case "msgId": header = "MessageId"; break;
+                case "msgId": header = "OffsetMsgId"; break;
+                case "uniqKey": header = "UniqKey"; break;
                 case "brokerName": header = "BrokerName"; break;
                 case "queueId": header = "QueueId"; break;
                 case "queueOffset": header = "QueueOffset"; break;
@@ -1957,6 +1958,7 @@ public class MainApp extends Application {
                 return new SimpleStringProperty(val != null ? val.toString() : "");
             });
             if (c.equals("msgId")) { col.setPrefWidth(180); }
+            else if (c.equals("uniqKey")) { col.setPrefWidth(180); }
             else if (c.equals("body")) { col.setPrefWidth(260); }
             else if (c.equals("storeTimestamp")) { col.setPrefWidth(140); }
             else if (c.equals("brokerName")) { col.setPrefWidth(100); }
@@ -2076,10 +2078,11 @@ public class MainApp extends Application {
         // ─── 表格右键菜单 → 复制单元格 ──
         ContextMenu tableCtxMenu = new ContextMenu();
         MenuItem copyCellItem = new MenuItem("复制单元格内容");
-        MenuItem copyRowIdItem = new MenuItem("复制 MsgId");
+        MenuItem copyRowIdItem = new MenuItem("复制 OffsetMsgId(用于按ID查询)");
+        MenuItem copyUniqKeyItem = new MenuItem("复制 UniqKey(客户端ID)");
         MenuItem copyRowBodyItem = new MenuItem("复制消息体");
         MenuItem copyRowAllItem = new MenuItem("复制整行(所有列)");
-        tableCtxMenu.getItems().addAll(copyCellItem, copyRowIdItem, copyRowBodyItem, copyRowAllItem);
+        tableCtxMenu.getItems().addAll(copyCellItem, copyRowIdItem, copyUniqKeyItem, copyRowBodyItem, copyRowAllItem);
 
         // 右键时记住鼠标所在的列名
         final String[] hoveredCol = {null};
@@ -2118,7 +2121,15 @@ public class MainApp extends Application {
             if (row != null && row.containsKey("msgId")) {
                 javafx.scene.input.ClipboardContent cc = new javafx.scene.input.ClipboardContent(); cc.putString(String.valueOf(row.get("msgId")));
                 javafx.scene.input.Clipboard.getSystemClipboard().setContent(cc);
-                bottomStatusBar.setText("已复制 MsgId: " + String.valueOf(row.get("msgId")));
+                bottomStatusBar.setText("已复制 OffsetMsgId: " + String.valueOf(row.get("msgId")));
+            }
+        });
+        copyUniqKeyItem.setOnAction(ev -> {
+            Map<String,Object> row = msgTable.getSelectionModel().getSelectedItem();
+            if (row != null && row.containsKey("uniqKey")) {
+                javafx.scene.input.ClipboardContent cc = new javafx.scene.input.ClipboardContent(); cc.putString(String.valueOf(row.get("uniqKey")));
+                javafx.scene.input.Clipboard.getSystemClipboard().setContent(cc);
+                bottomStatusBar.setText("已复制 UniqKey: " + String.valueOf(row.get("uniqKey")));
             }
         });
         copyRowBodyItem.setOnAction(ev -> {
@@ -2253,13 +2264,8 @@ public class MainApp extends Application {
                 play.setDisable(true);
                 loadData("消息(ID)", () -> {
                     try {
-                        Map<String,Object>[] foundRef = new Map[]{null};
-                        // 按 MsgID 需要遍历所有 topic 查找
-                        List<String> topics = service.getTopics();
-                        for (String t : topics) {
-                            try { foundRef[0] = service.viewMessage(t, msgId); if (foundRef[0] != null && !foundRef[0].isEmpty()) break; } catch (Exception ignored) {}
-                        }
-                        final Map<String,Object> found = foundRef[0];
+                        // 直接用当前选中的 topic 查找，admin.viewMessage 支持两种ID格式(msgId和offsetMsgId)
+                        Map<String,Object> found = service.viewMessage(currentSelectedItem, msgId);
                         if (found != null && !found.isEmpty()) {
                             msgData.clear(); msgData.addAll(Collections.singletonList(found));
                             Platform.runLater(() -> {
