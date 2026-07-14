@@ -277,6 +277,7 @@ public class MainApp extends Application {
         ".fav-list .list-cell:selected, .left-list .list-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".fav-list .list-cell:selected:hover, .left-list .list-cell:selected:hover { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".fav-list .list-cell:focused, .left-list .list-cell:focused { -fx-background-color: transparent; -fx-text-fill: #334155; }",
+        ".fav-list .list-cell:selected:focused, .left-list .list-cell:selected:focused { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
 
         // ─── 输入框 ──────────────────────────
         ".text-input { -fx-background-color: #ffffff; -fx-text-fill: #334155; -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 10px; -fx-font-size: 13px; -fx-pref-height: 32px; }",
