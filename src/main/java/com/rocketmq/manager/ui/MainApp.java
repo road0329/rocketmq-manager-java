@@ -260,6 +260,7 @@ public class MainApp extends Application {
         ".topbar-search:focused { -fx-background-color: #0f172a; -fx-border-color: #3b82f6; -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.12), 4, 0, 0, 0); }",
         ".conn-selector { -fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: 500; -fx-padding: 0px 10px; -fx-background-radius: 100; -fx-border-width: 0; -fx-pref-height: 28px; -fx-min-width: 180px; }",
         ".conn-selector .list-cell { -fx-text-fill: #334155; -fx-font-size: 12px; }",
+        ".conn-selector .list-cell:focused { -fx-background-color: transparent; -fx-text-fill: #334155; }",
         ".btn-disconnect { -fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-cursor: hand; -fx-border-color: #475569; -fx-border-radius: 6; -fx-border-width: 1; -fx-padding: 5px 12px; -fx-font-size: 12px; }",
         ".btn-disconnect:hover { -fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: #ffffff; }",
         ".btn-ghost-top { -fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-cursor: hand; -fx-background-radius: 6; -fx-border-color: #475569; -fx-border-width: 1; -fx-border-radius: 6; -fx-padding: 5px 12px; -fx-font-size: 12px; }",
@@ -273,6 +274,7 @@ public class MainApp extends Application {
         ".fav-list .list-cell:hover, .left-list .list-cell:hover { -fx-background-color: #f1f5f9; -fx-text-fill: #0f172a; }",
         ".fav-list .list-cell:selected, .left-list .list-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".fav-list .list-cell:selected:hover, .left-list .list-cell:selected:hover { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
+        ".fav-list .list-cell:focused, .left-list .list-cell:focused { -fx-background-color: transparent; -fx-text-fill: #334155; }",
 
         // ─── 输入框 ──────────────────────────
         ".text-input { -fx-background-color: #ffffff; -fx-text-fill: #334155; -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 10px; -fx-font-size: 13px; -fx-pref-height: 32px; }",
@@ -336,9 +338,10 @@ public class MainApp extends Application {
         ".table-view .table-row-cell:selected .table-cell:focused { -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".table-view .table-row-cell:selected:hover { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; }",
         ".table-view .table-row-cell:selected:hover .table-cell { -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
-        ".table-view .table-row-cell:focused { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; }",
-        ".table-view .table-row-cell:focused .table-cell { -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:focused { -fx-background-color: transparent; }",
+        ".table-view .table-row-cell:focused .table-cell { -fx-text-fill: inherit; }",
         ".table-view .table-row-cell:selected:focused { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:selected:focused .table-cell { -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".table-view .table-cell:focused { -fx-background-color: transparent; -fx-text-fill: inherit; }",
         ".table-view .table-cell { -fx-padding: 0 10px; -fx-alignment: CENTER-LEFT; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0; }",
         ".table-view .placeholder .label { -fx-text-fill: #94a3b8; -fx-font-size: 12px; }",
@@ -374,6 +377,8 @@ public class MainApp extends Application {
         ".msg-list .list-cell:hover { -fx-background-color: #f1f5f9; -fx-text-fill: #0f172a; }",
         ".msg-list .list-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".msg-list .list-cell:selected:hover { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
+        ".msg-list .list-cell:focused { -fx-background-color: transparent; -fx-text-fill: #475569; }",
+        ".msg-list .list-cell:selected:focused { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".radio-btn { -fx-text-fill: #475569; -fx-font-size: 12px; }",
         ".radio-btn .radio { -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-background-color: #ffffff; -fx-pref-width: 14px; -fx-pref-height: 14px; -fx-padding: 2px; }",
         ".radio-btn:hover .radio { -fx-border-color: #3b82f6; -fx-background-color: #eff6ff; }",
@@ -1139,7 +1144,7 @@ public class MainApp extends Application {
             brokerDataCache = brokers; // 缓存用于 CellFactory 查找
             List<String> names = new ArrayList<>();
             for (Map<String,Object> b : brokers) names.add(b.get("name") + " (" + b.get("brokerAddr") + ")");
-            Platform.runLater(() -> { leftList.getItems().setAll(names); saveUnfilteredItems(names); bottomStatusBar.setText("Broker: " + names.size() + "  |  集群: DefaultCluster"); });
+            Platform.runLater(() -> { leftList.getItems().setAll(names); clearListSelection(leftList); saveUnfilteredItems(names); bottomStatusBar.setText("Broker: " + names.size() + "  |  集群: DefaultCluster"); });
         });
     }
 
@@ -1269,6 +1274,7 @@ public class MainApp extends Application {
                 filtered.add(t);
             }
             leftList.getItems().setAll(filtered);
+            clearListSelection(leftList);
             bottomStatusBar.setText("Topic: " + filtered.size() + "/" + allTopics.size());
         } else {
             // 其他视图：基于保存的原始列表过滤
@@ -1281,6 +1287,7 @@ public class MainApp extends Application {
                 }
                 leftList.getItems().setAll(filtered);
             }
+            clearListSelection(leftList);
         }
     }
 
@@ -1340,7 +1347,7 @@ public class MainApp extends Application {
             List<Map<String,Object>> groups = service.getConsumerGroups();
             List<String> names = new ArrayList<>();
             for (Map<String,Object> g : groups) names.add(String.valueOf(g.get("group")));
-            Platform.runLater(() -> { leftList.getItems().setAll(names); saveUnfilteredItems(names); bottomStatusBar.setText("消费组: " + names.size()); });
+            Platform.runLater(() -> { leftList.getItems().setAll(names); clearListSelection(leftList); saveUnfilteredItems(names); bottomStatusBar.setText("消费组: " + names.size()); });
         });
     }
 
@@ -1780,12 +1787,24 @@ public class MainApp extends Application {
     private void clearTableSelection(TableView<?> table) {
         table.getSelectionModel().clearSelection();
         table.getFocusModel().focus(-1);
+        // 阻止 JavaFX 焦点模型在表格获焦点后自动聚焦首行
+        table.focusedProperty().addListener((o, wasF, isF) -> {
+            if (isF && table.getSelectionModel().isEmpty()) {
+                table.getFocusModel().focus(-1);
+            }
+        });
     }
 
     /** 列表加载数据后清除默认选中/焦点，避免首行被高亮 */
     private void clearListSelection(ListView<?> list) {
         list.getSelectionModel().clearSelection();
         list.getFocusModel().focus(-1);
+        // 阻止 JavaFX 焦点模型在列表获焦点后自动聚焦首行
+        list.focusedProperty().addListener((o, wasF, isF) -> {
+            if (isF && list.getSelectionModel().isEmpty()) {
+                list.getFocusModel().focus(-1);
+            }
+        });
     }
 
     /** 直接给 TableView 设置列并填充数据 */
@@ -1903,6 +1922,7 @@ public class MainApp extends Application {
             String key = kw.trim().toLowerCase();
             if (key.isEmpty()) {
                 table.getItems().setAll(original);
+                clearTableSelection(table);
             } else {
                 List<Map<String,Object>> filtered = new ArrayList<>();
                 for (Map<String,Object> row : original) {
@@ -1912,6 +1932,7 @@ public class MainApp extends Application {
                     }
                 }
                 table.getItems().setAll(filtered);
+                clearTableSelection(table);
             }
         });
 
