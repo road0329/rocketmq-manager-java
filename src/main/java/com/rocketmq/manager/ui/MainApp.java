@@ -109,6 +109,9 @@ public class MainApp extends Application {
     private static final String IC_DOWNLOAD   = "M12 3v12M7 10l5 5 5-5M5 21h14";
     private static final String IC_UPLOAD     = "M12 21V9M7 14l5-5 5 5M5 3h14";
     private static final String IC_REFRESH    = "M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15";
+    private static final String IC_MENU       = "M4 7h16M4 12h16M4 17h16";
+    private static final String IC_CHEVRON_LEFT = "M15 18l-6-6 6-6";
+    private static final String IC_CHEVRON_RIGHT = "M9 18l6-6-6-6";
 
     // 状态图标
     private static final String IC_CHECK      = "M20 6L9 17l-5-5";
@@ -180,6 +183,10 @@ public class MainApp extends Application {
     private BorderPane mainLayout;
     private VBox connectionPage, contentPage;
     private VBox sidebarRef;
+    private boolean sidebarCollapsed = false;
+    private final java.util.List<Label> sidebarNavLabels = new java.util.ArrayList<>();
+    private final java.util.List<Label> sidebarGroupLabels = new java.util.ArrayList<>();
+    private VBox sidebarBrandText;
     private ToggleButton navDashboardBtn, navBrokerBtn, navTopicBtn, navConsumerBtn, navTraceBtn;
     private ListView<String> leftList = new ListView<>();
     private Label leftListTitle = new Label();
@@ -229,7 +236,9 @@ public class MainApp extends Application {
 
         // ─── 侧边栏 ──────────────────────────
         ".sidebar { -fx-background-color: #0b1120; -fx-pref-width: 220px; -fx-padding: 16px 10px; -fx-spacing: 2px; }",
+        ".sidebar-collapsed { -fx-pref-width: 64px; -fx-padding: 16px 6px; }",
         ".sidebar-brand { -fx-alignment: CENTER_LEFT; -fx-padding: 0 10px 12px 10px; }",
+        ".sidebar-collapsed .sidebar-brand { -fx-padding: 0 4px 12px 4px; -fx-alignment: CENTER; }",
         ".sidebar-brand-icon { -fx-pref-width: 30px; -fx-pref-height: 30px; -fx-background-radius: 8; }",
         ".sidebar-brand-name { -fx-font-family: 'Space Grotesk','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #f8fafc; }",
         ".sidebar-brand-sub { -fx-font-size: 10px; -fx-text-fill: #64748b; }",
@@ -238,6 +247,7 @@ public class MainApp extends Application {
 
         // ─── 导航项 ──────────────────────────
         ".nav-item { -fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-font-weight: 500; -fx-alignment: CENTER_LEFT; -fx-padding: 8px 10px; -fx-background-radius: 6; -fx-cursor: hand; -fx-border-width: 0; -fx-pref-width: 200px; }",
+        ".nav-item-collapsed { -fx-pref-width: 52px; -fx-max-width: 52px; -fx-min-width: 52px; -fx-padding: 8px; -fx-alignment: CENTER; }",
         ".nav-item:hover { -fx-background-color: rgba(255,255,255,0.06); -fx-text-fill: #e2e8f0; }",
         ".nav-item:hover .svg-icon { -fx-stroke: #e2e8f0; }",
         ".nav-item:selected { -fx-background-color: rgba(37,99,235,0.15); -fx-text-fill: #60a5fa; }",
@@ -283,6 +293,8 @@ public class MainApp extends Application {
         ".btn-danger:hover { -fx-background-color: #fee2e2; }",
         ".btn-icon { -fx-background-color: transparent; -fx-text-fill: #64748b; -fx-cursor: hand; -fx-background-radius: 6; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 6; -fx-min-width: 30px; -fx-min-height: 30px; -fx-font-size: 14px; }",
         ".btn-icon:hover { -fx-background-color: #f1f5f9; }",
+        ".btn-icon-dark { -fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-cursor: hand; -fx-background-radius: 6; -fx-border-color: rgba(255,255,255,0.15); -fx-border-width: 1; -fx-border-radius: 6; -fx-min-width: 30px; -fx-min-height: 30px; -fx-font-size: 14px; }",
+        ".btn-icon-dark:hover { -fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: #e2e8f0; }",
         ".btn-tool { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-cursor: hand; -fx-background-radius: 6; -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 6; -fx-min-width: 30px; -fx-min-height: 26px; -fx-font-size: 12px; -fx-padding: 0 8px; }",
         ".btn-tool:hover { -fx-background-color: #f9fafb; }",
         ".btn-sm { -fx-pref-height: 28px; -fx-padding: 0 10px; -fx-font-size: 12px; -fx-background-radius: 6; }",
@@ -796,8 +808,7 @@ public class MainApp extends Application {
         // 初始状态：过滤器不可见（连接后默认进驾驶舱）
         setTopicFiltersVisible(false);
 
-        // 固定侧边栏宽度，防止内容区变化导致布局缩小
-        sidebarRef.setMinWidth(248); sidebarRef.setMaxWidth(248);
+        // 固定侧边栏宽度（由 buildSidebar 根据折叠状态维护）
         HBox.setHgrow(sidebarRef, Priority.NEVER);
 
         // 列表面板 — 允许拖动调整宽度（最小 320 保证刷新按钮+勾选框完整显示）
@@ -844,24 +855,25 @@ public class MainApp extends Application {
         if (dragDividerRef != null) { dragDividerRef.setVisible(visible); dragDividerRef.setManaged(visible); }
     }
 
-    /** 构建侧边栏 — 深色背景，分组导航
+    /** 构建侧边栏 — 深色背景，分组导航（可折叠为图标模式）
      * 监控概览: 驾驶舱 / Broker列表
      * 资源管理: 主题管理 / 消费者组 / 消息轨迹
      * brand 下方显示当前连接信息
      */
     private VBox buildSidebar() {
         VBox sb = new VBox(); sb.getStyleClass().add("sidebar");
+        sb.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE); sb.setMaxWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
 
         // 品牌区
         HBox brand = new HBox(12); brand.getStyleClass().add("sidebar-brand");
         StackPane brandIcon = new StackPane();
         brandIcon.setStyle("-fx-background-color: linear-gradient(to bottom right, #0d9488, #115e59); -fx-pref-width: 36px; -fx-pref-height: 36px; -fx-background-radius: 10;");
         brandIcon.getChildren().add(svgIcon(IC_ROCKET, 20, "#ffffff"));
-        VBox brandText = new VBox();
+        sidebarBrandText = new VBox();
         Label bn = new Label("RocketMQ"); bn.getStyleClass().add("sidebar-brand-name");
         Label bs = new Label("Manager Console"); bs.getStyleClass().add("sidebar-brand-sub");
-        brandText.getChildren().addAll(bn, bs);
-        brand.getChildren().addAll(brandIcon, brandText);
+        sidebarBrandText.getChildren().addAll(bn, bs);
+        brand.getChildren().addAll(brandIcon, sidebarBrandText);
         sb.getChildren().add(brand);
 
         // 分隔线
@@ -870,7 +882,9 @@ public class MainApp extends Application {
         sb.getChildren().add(divider);
 
         // 分组: 监控概览
-        sb.getChildren().add(new Label("监控概览") {{ getStyleClass().add("sidebar-group-label"); }});
+        Label g1 = new Label("监控概览") {{ getStyleClass().add("sidebar-group-label"); }};
+        sidebarGroupLabels.add(g1);
+        sb.getChildren().add(g1);
         navDashboardBtn = navItem(svgIcon(IC_DASHBOARD, 18, SIDEBAR_TEXT), "驾驶舱");
         navBrokerBtn = navItem(svgIcon(IC_SERVER, 18, SIDEBAR_TEXT), "Broker 列表");
         navDashboardBtn.setOnAction(e -> showDashboard());
@@ -878,7 +892,9 @@ public class MainApp extends Application {
         sb.getChildren().addAll(navDashboardBtn, navBrokerBtn);
 
         // 分组: 资源管理
-        sb.getChildren().add(new Label("资源管理") {{ getStyleClass().add("sidebar-group-label"); }});
+        Label g2 = new Label("资源管理") {{ getStyleClass().add("sidebar-group-label"); }};
+        sidebarGroupLabels.add(g2);
+        sb.getChildren().add(g2);
         navTopicBtn = navItem(svgIcon(IC_TOPIC, 18, SIDEBAR_TEXT), "主题管理");
         navConsumerBtn = navItem(svgIcon(IC_CONSUMERS, 18, SIDEBAR_TEXT), "消费者组");
         navTraceBtn = navItem(svgIcon(IC_SEARCH, 18, SIDEBAR_TEXT), "消息轨迹");
@@ -890,20 +906,53 @@ public class MainApp extends Application {
         // 弹性空间
         sb.getChildren().add(new Region() {{ VBox.setVgrow(this, Priority.ALWAYS); }});
 
+        // 折叠/展开按钮
+        Button toggle = new Button();
+        toggle.setGraphic(svgIcon(IC_CHEVRON_LEFT, 16, SIDEBAR_TEXT));
+        toggle.getStyleClass().add("btn-icon-dark");
+        toggle.setTooltip(new Tooltip("折叠导航栏"));
+        toggle.setOnAction(e -> toggleSidebar(sb, toggle));
+        HBox toggleWrap = new HBox(toggle); toggleWrap.setAlignment(Pos.CENTER); toggleWrap.setPadding(new Insets(8,0,0,0));
+        sb.getChildren().add(toggleWrap);
+
         return sb;
+    }
+
+    /** 切换侧边栏折叠/展开 */
+    private void toggleSidebar(VBox sb, Button toggle) {
+        sidebarCollapsed = !sidebarCollapsed;
+        if (sidebarCollapsed) {
+            sb.getStyleClass().add("sidebar-collapsed");
+        } else {
+            sb.getStyleClass().remove("sidebar-collapsed");
+        }
+        sidebarBrandText.setVisible(!sidebarCollapsed);
+        sidebarBrandText.setManaged(!sidebarCollapsed);
+        for (Label g : sidebarGroupLabels) { g.setVisible(!sidebarCollapsed); g.setManaged(!sidebarCollapsed); }
+        for (Label l : sidebarNavLabels) { l.setVisible(!sidebarCollapsed); l.setManaged(!sidebarCollapsed); }
+        for (javafx.scene.Node n : sb.getChildren()) {
+            if (n instanceof ToggleButton) {
+                if (sidebarCollapsed) n.getStyleClass().add("nav-item-collapsed");
+                else n.getStyleClass().remove("nav-item-collapsed");
+            }
+        }
+        toggle.setGraphic(svgIcon(sidebarCollapsed ? IC_CHEVRON_RIGHT : IC_CHEVRON_LEFT, 16, SIDEBAR_TEXT));
+        toggle.setTooltip(new Tooltip(sidebarCollapsed ? "展开导航栏" : "折叠导航栏"));
     }
 
     /** 侧边栏导航项创建 */
     private ToggleButton navItem(javafx.scene.Node icon, String label) {
         HBox content = new HBox(10); content.setAlignment(Pos.CENTER_LEFT);
         Label tx = new Label(label); tx.setStyle("-fx-text-fill: " + SIDEBAR_TEXT + "; -fx-font-size: 13px; -fx-font-weight: 500;");
+        sidebarNavLabels.add(tx);
         content.getChildren().addAll(icon, tx);
 
         ToggleButton btn = new ToggleButton();
         btn.setGraphic(content); btn.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);
         btn.getStyleClass().add("nav-item");
-        btn.setPrefWidth(224); btn.setMaxWidth(224);
+        btn.setPrefWidth(200); btn.setMaxWidth(200); btn.setMinWidth(200);
         btn.setPadding(new Insets(0));
+        btn.setTooltip(new Tooltip(label));
         btn.selectedProperty().addListener((o,ov,v) -> {
             tx.setStyle("-fx-text-fill: " + (v ? SIDEBAR_TEXT_ACTIVE : SIDEBAR_TEXT) + "; -fx-font-size: 13px; -fx-font-weight: " + (v ? "bold" : "500") + ";");
         });
