@@ -396,12 +396,12 @@ public class MainApp extends Application {
 
         // ─── Dialog 弹窗 ────────────────────
         ".dialog-pane { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-background-color: #ffffff; }",
-        ".dialog-pane .header-panel { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-padding: 12px 16px; }",
-        ".dialog-pane .header-panel .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }",
-        ".dialog-pane .content { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-padding: 12px 16px; }",
-        ".dialog-pane .content .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-text-fill: #334155; }",
-        ".dialog-pane .button-bar { -fx-padding: 8px 16px 12px 16px; }",
-        ".dialog-pane .button-bar .button { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-font-weight: 500; -fx-background-radius: 6; -fx-padding: 0 12px; -fx-pref-height: 30px; }",
+        ".dialog-pane .header-panel { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-padding: 8px 12px; }",
+        ".dialog-pane .header-panel .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }",
+        ".dialog-pane .content { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 12px; -fx-padding: 8px 12px; }",
+        ".dialog-pane .content .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 12px; -fx-text-fill: #334155; }",
+        ".dialog-pane .button-bar { -fx-padding: 6px 12px 10px 12px; }",
+        ".dialog-pane .button-bar .button { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 12px; -fx-font-weight: 500; -fx-background-radius: 6; -fx-padding: 6px 12px; -fx-pref-height: 30px; -fx-min-height: 28px; }",
         ".dialog-pane .button-bar .button:default { -fx-background-color: #2563eb; -fx-text-fill: white; }",
         ".dialog-pane .button-bar .button:default:hover { -fx-background-color: #1d4ed8; }",
         ".dialog-pane .button-bar .button:not(:default) { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-border-color: #d1d5db; -fx-border-width: 1; }",
