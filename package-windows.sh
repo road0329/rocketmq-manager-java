@@ -184,7 +184,11 @@ classpath = appHome & "\app\rocketmq-manager.jar;" & appHome & "\app\lib\*"
 
 shell.Run """" & javaCmd & """ -Xmx512m -Dfile.encoding=UTF-8 -Duser.language=zh -Duser.country=CN -cp """ & classpath & """ com.rocketmq.manager.App", 0, False
 VBS_EOF
-echo "  ✓ RocketMQManager.vbs (无控制台窗口启动)"
+# 复制应用图标（用户可用于创建快捷方式）
+if [ -f "$PROJECT_DIR/icon.ico" ]; then
+    cp "$PROJECT_DIR/icon.ico" "$WIN_PKG_DIR/"
+    echo "  ✓ 应用图标 icon.ico"
+fi
 
 # ── 调试模式 .bat ──
 DEBUG_BAT="$WIN_PKG_DIR/RocketMQManager-Debug.bat"
@@ -278,10 +282,11 @@ cat > "$README" << 'README_EOF'
 【目录结构】
 
   RocketMQ-Manager-1.0.0-Windows/
-    ├── RocketMQManager.vbs         无窗口启动 (推荐)
-    ├── RocketMQManager.bat         标准启动
-    ├── RocketMQManager-Debug.bat   调试模式启动
-    ├── README.txt                  本说明文件
+  ├── RocketMQManager.vbs         无窗口启动 (推荐)
+  ├── RocketMQManager.bat         标准启动
+  ├── RocketMQManager-Debug.bat   调试模式启动
+  ├── icon.ico                    应用图标 (可用于创建快捷方式)
+  ├── README.txt                  本说明文件
     └── app/
         ├── rocketmq-manager.jar    主程序
         └── lib/                    依赖库 (21个jar)
@@ -342,6 +347,7 @@ echo "  包结构验证:"
 [ -f "$WIN_PKG_DIR/RocketMQManager.vbs" ] && echo "    ✓ RocketMQManager.vbs" || echo "    ✗ .vbs 缺失"
 [ -f "$WIN_PKG_DIR/RocketMQManager-Debug.bat" ] && echo "    ✓ RocketMQManager-Debug.bat" || echo "    ✗ Debug.bat 缺失"
 [ -f "$WIN_PKG_DIR/README.txt" ] && echo "    ✓ README.txt" || echo "    ✗ README 缺失"
+[ -f "$WIN_PKG_DIR/icon.ico" ] && echo "    ✓ 应用图标 icon.ico" || echo "    ✗ 图标缺失"
 [ -f "$WIN_PKG_DIR/app/rocketmq-manager.jar" ] && echo "    ✓ 应用 jar" || echo "    ✗ 应用 jar 缺失"
 [ -d "$WIN_PKG_DIR/app/lib" ] && echo "    ✓ 依赖库 ($DEP_COUNT 个 jar)" || echo "    ✗ 依赖库缺失"
 echo ""

@@ -11,6 +11,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
@@ -24,6 +25,7 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -426,6 +428,23 @@ public class MainApp extends Application {
     public void start(Stage stage) {
         this.primaryStage = stage;
         stage.setTitle("RocketMQ Manager");
+        // 设置应用图标：小火箭 logo，多尺寸适配 dock / 任务栏 / 标题栏
+        try {
+            InputStream icon16 = getClass().getResourceAsStream("/icons/rocket-icon-16.png");
+            InputStream icon32 = getClass().getResourceAsStream("/icons/rocket-icon-32.png");
+            InputStream icon64 = getClass().getResourceAsStream("/icons/rocket-icon-64.png");
+            InputStream icon128 = getClass().getResourceAsStream("/icons/rocket-icon-128.png");
+            InputStream icon256 = getClass().getResourceAsStream("/icons/rocket-icon-256.png");
+            InputStream icon512 = getClass().getResourceAsStream("/icons/rocket-icon-512.png");
+            if (icon256 != null) stage.getIcons().add(new Image(icon256));
+            if (icon512 != null) stage.getIcons().add(new Image(icon512));
+            if (icon128 != null) stage.getIcons().add(new Image(icon128));
+            if (icon64 != null) stage.getIcons().add(new Image(icon64));
+            if (icon32 != null) stage.getIcons().add(new Image(icon32));
+            if (icon16 != null) stage.getIcons().add(new Image(icon16));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         stage.setWidth(1440); stage.setHeight(900);
         stage.setMinWidth(1100); stage.setMinHeight(700);
         stage.setX(50); stage.setY(50);
