@@ -270,7 +270,7 @@ public class MainApp extends Application {
         ".panel-header { -fx-text-fill: #0f172a; -fx-font-family: 'Space Grotesk','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12px 12px 8px 12px; }",
         ".fav-list, .left-list { -fx-background-color: transparent; -fx-cell-size: 30px; -fx-font-size: 12px; }",
         ".fav-list .list-cell, .left-list .list-cell { -fx-background-color: transparent; -fx-text-fill: #334155; -fx-padding: 4px 10px; -fx-cursor: hand; }",
-        ".fav-list .list-cell:hover, .left-list .list-cell:hover { -fx-background-color: #eff6ff; -fx-text-fill: #1e40af; }",
+        ".fav-list .list-cell:hover, .left-list .list-cell:hover { -fx-background-color: #f1f5f9; -fx-text-fill: #0f172a; }",
         ".fav-list .list-cell:selected, .left-list .list-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".fav-list .list-cell:selected:hover, .left-list .list-cell:selected:hover { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
 
@@ -329,8 +329,8 @@ public class MainApp extends Application {
         ".table-view .column-header .label { -fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10px; }",
         ".table-view .table-row-cell { -fx-cell-size: 28px; -fx-text-fill: #334155; -fx-font-size: 12px; }",
         ".table-view .table-row-cell:odd { -fx-background-color: #f8fafc; }",
-        ".table-view .table-row-cell:hover { -fx-background-color: #eff6ff; }",
-        ".table-view .table-row-cell:hover .table-cell { -fx-text-fill: #1e40af; }",
+        ".table-view .table-row-cell:hover { -fx-background-color: #f1f5f9; }",
+        ".table-view .table-row-cell:hover .table-cell { -fx-text-fill: #0f172a; }",
         ".table-view .table-row-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; }",
         ".table-view .table-row-cell:selected .table-cell { -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".table-view .table-row-cell:selected .table-cell:focused { -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
@@ -370,7 +370,7 @@ public class MainApp extends Application {
         // ─── 消息 ────────────────────────────
         ".msg-list { -fx-background-color: #ffffff; -fx-cell-size: 30px; -fx-font-size: 12px; }",
         ".msg-list .list-cell { -fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 4px 10px; -fx-cursor: hand; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
-        ".msg-list .list-cell:hover { -fx-background-color: #eff6ff; -fx-text-fill: #1e40af; }",
+        ".msg-list .list-cell:hover { -fx-background-color: #f1f5f9; -fx-text-fill: #0f172a; }",
         ".msg-list .list-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".msg-list .list-cell:selected:hover { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".radio-btn { -fx-text-fill: #475569; -fx-font-size: 12px; }",
