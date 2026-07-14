@@ -337,6 +337,7 @@ public class MainApp extends Application {
         ".table-view .table-row-cell:selected:hover { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; }",
         ".table-view .table-row-cell:selected:hover .table-cell { -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
         ".table-view .table-row-cell:focused { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:focused .table-cell { -fx-text-fill: #ffffff; }",
         ".table-view .table-row-cell:selected:focused { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; }",
         ".table-view .table-cell:focused { -fx-background-color: transparent; -fx-text-fill: inherit; }",
         ".table-view .table-cell { -fx-padding: 0 10px; -fx-alignment: CENTER-LEFT; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0; }",
@@ -1775,6 +1776,18 @@ public class MainApp extends Application {
 
     private Map<String,Object> kvRow(String k, Object v) { Map<String,Object> r = new LinkedHashMap<>(); r.put("name",k); r.put("value",v); return r; }
 
+    /** 表格加载数据后清除默认选中/焦点，避免首行被高亮 */
+    private void clearTableSelection(TableView<?> table) {
+        table.getSelectionModel().clearSelection();
+        table.getFocusModel().focus(-1);
+    }
+
+    /** 列表加载数据后清除默认选中/焦点，避免首行被高亮 */
+    private void clearListSelection(ListView<?> list) {
+        list.getSelectionModel().clearSelection();
+        list.getFocusModel().focus(-1);
+    }
+
     /** 直接给 TableView 设置列并填充数据 */
     @SuppressWarnings("unchecked")
     private void fillTableColumns(TableView<Map<String,Object>> table, List<Map<String,Object>> data, String... cols) {
@@ -1793,6 +1806,7 @@ public class MainApp extends Application {
             table.getColumns().add(col);
         }
         table.getItems().setAll(data);
+        clearTableSelection(table);
     }
 
     @SuppressWarnings("unchecked")
@@ -1828,6 +1842,7 @@ public class MainApp extends Application {
             table.getColumns().add(col);
         }
         table.getItems().setAll(data);
+        clearTableSelection(table);
     }
 
     private String fmt(Object v) { if (v == null) return ""; if (v instanceof Long && (long)v > 1000000000000L) return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date((long)v)); return v.toString(); }
@@ -1963,6 +1978,7 @@ public class MainApp extends Application {
                     Platform.runLater(() -> {
                         tabOriginalData.put("topic_producer", producers);
                         table.getItems().setAll(producers);
+                        clearTableSelection(table);
                         bottomStatusBar.setText("生产者: " + producers.size() + " 个客户端");
                     });
                 } catch (Exception ex) {
@@ -2296,6 +2312,8 @@ public class MainApp extends Application {
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
                             msgTable.getItems().setAll(msgs);
+                            clearListSelection(msgList);
+                            clearTableSelection(msgTable);
                             bottomStatusBar.setText("Offset " + offsetVal + " → 消息数: " + msgs.size());
                         });
                     } catch (Exception ex) {
@@ -2348,6 +2366,8 @@ public class MainApp extends Application {
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
                             msgTable.getItems().setAll(msgs);
+                            clearListSelection(msgList);
+                            clearTableSelection(msgTable);
                             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                             bottomStatusBar.setText(sdf.format(new Date(tsVal)) + " → 消息数: " + msgs.size());
                         });
@@ -2379,6 +2399,8 @@ public class MainApp extends Application {
                             Platform.runLater(() -> {
                                 msgList.getItems().setAll(msgId);
                                 msgTable.getItems().setAll(msgData);
+                                clearListSelection(msgList);
+                                clearTableSelection(msgTable);
                                 bottomStatusBar.setText("找到消息: " + msgId);
                             });
                         } else {
@@ -2417,6 +2439,8 @@ public class MainApp extends Application {
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
                             msgTable.getItems().setAll(msgs);
+                            clearListSelection(msgList);
+                            clearTableSelection(msgTable);
                             bottomStatusBar.setText("Key " + msgKey + " → 消息数: " + msgs.size());
                         });
                     } catch (Exception ex) {
@@ -2439,6 +2463,8 @@ public class MainApp extends Application {
                     Platform.runLater(() -> {
                         msgList.getItems().setAll(ids);
                         msgTable.getItems().setAll(msgs);
+                        clearListSelection(msgList);
+                        clearTableSelection(msgTable);
                         bottomStatusBar.setText(mode + " → 消息数: " + msgs.size());
                     });
                 } catch (Exception ex) {
