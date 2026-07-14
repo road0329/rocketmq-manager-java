@@ -301,14 +301,15 @@ public class MainApp extends Application {
         ".check-filter:selected .mark { -fx-background-color: #ffffff; }",
         ".check-filter:selected { -fx-text-fill: #1d4ed8; }",
 
-        // ─── Tab ─────────────────────────────
+        // ─── Tab（左侧竖排）────────────────────
         ".detail-tabs { -fx-background-color: #ffffff; }",
-        ".detail-tabs .tab-header-area { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; }",
+        ".detail-tabs .tab-header-area { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0; -fx-padding: 0; }",
         ".detail-tabs .tab-header-background { -fx-background-color: transparent; }",
-        ".detail-tabs .tab { -fx-background-color: transparent; -fx-padding: 8px 14px; -fx-cursor: hand; }",
+        ".detail-tabs .tab { -fx-background-color: transparent; -fx-padding: 8px 6px; -fx-cursor: hand; }",
         ".detail-tabs .tab-label { -fx-text-fill: #475569; -fx-font-size: 12px; }",
         ".detail-tabs .tab:selected .tab-label { -fx-text-fill: #2563eb; -fx-font-weight: bold; }",
         ".detail-tabs .tab:hover { -fx-background-color: #f1f5f9; }",
+        ".detail-tabs .tab:selected { -fx-background-color: #eff6ff; }",
 
         // ─── 表格 ────────────────────────────
         ".table-view { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-table-cell-border-color: #e2e8f0; }",
@@ -783,6 +784,10 @@ public class MainApp extends Application {
         // 右侧详情
         VBox detailPanel = new VBox(); detailPanel.setStyle("-fx-background-color: " + N_50 + ";"); HBox.setHgrow(detailPanel, Priority.ALWAYS);
         detailTabs.getStyleClass().add("detail-tabs");
+        detailTabs.setSide(javafx.geometry.Side.LEFT);
+        detailTabs.setTabMinWidth(72);
+        detailTabs.setTabMaxWidth(110);
+        detailTabs.setTabClosingPolicy(javafx.scene.control.TabPane.TabClosingPolicy.UNAVAILABLE);
         detailTabs.getSelectionModel().selectedItemProperty().addListener((o,ov,tab) -> { if (tab != null && !currentSelectedItem.isEmpty()) onTabSelect(tab); });
         VBox.setVgrow(detailTabs, Priority.ALWAYS); detailPanel.getChildren().add(detailTabs);
 
