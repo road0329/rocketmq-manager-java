@@ -1,5 +1,7 @@
 # Build output
 classes/
+target/
+dependency-reduced-pom.xml
 *.jar
 manifest.txt
 sources.txt
