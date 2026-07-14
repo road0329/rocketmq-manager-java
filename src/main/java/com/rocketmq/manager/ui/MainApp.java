@@ -222,116 +222,118 @@ public class MainApp extends Application {
 
     @FunctionalInterface interface Task { void run() throws Exception; }
 
-    // ═══ CSS 设计系统 v2.0 ═══
+    // ═══ CSS 设计系统 v3.0 —— 紧凑专业风格 ═══
     private static final String CSS = String.join("\n",
         // ─── 基础 ────────────────────────────
-        ".root { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; }",
+        ".root { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-background-color: #f8fafc; }",
 
         // ─── 侧边栏 ──────────────────────────
-        ".sidebar { -fx-background-color: #0b1120; -fx-pref-width: 248px; -fx-padding: 20px 12px; -fx-spacing: 4px; }",
-        ".sidebar-brand { -fx-alignment: CENTER_LEFT; -fx-padding: 0 12px 16px 12px; }",
-        ".sidebar-brand-icon { -fx-pref-width: 36px; -fx-pref-height: 36px; -fx-background-radius: 10; }",
-        ".sidebar-brand-name { -fx-font-family: 'Space Grotesk','Helvetica Neue',sans-serif; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #f8fafc; }",
-        ".sidebar-brand-sub { -fx-font-size: 11px; -fx-text-fill: #64748b; }",
-        ".sidebar-group-label { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #475569; -fx-padding: 16px 12px 6px 12px; -fx-letter-spacing: 0.08em; }",
+        ".sidebar { -fx-background-color: #0b1120; -fx-pref-width: 220px; -fx-padding: 16px 10px; -fx-spacing: 2px; }",
+        ".sidebar-brand { -fx-alignment: CENTER_LEFT; -fx-padding: 0 10px 12px 10px; }",
+        ".sidebar-brand-icon { -fx-pref-width: 30px; -fx-pref-height: 30px; -fx-background-radius: 8; }",
+        ".sidebar-brand-name { -fx-font-family: 'Space Grotesk','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #f8fafc; }",
+        ".sidebar-brand-sub { -fx-font-size: 10px; -fx-text-fill: #64748b; }",
+        ".sidebar-group-label { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #475569; -fx-padding: 12px 10px 4px 10px; -fx-letter-spacing: 0.08em; }",
         ".sidebar-divider { -fx-background-color: rgba(255,255,255,0.06); -fx-pref-height: 1px; -fx-padding: 0; }",
 
         // ─── 导航项 ──────────────────────────
-        ".nav-item { -fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 13px; -fx-font-weight: 500; -fx-alignment: CENTER_LEFT; -fx-padding: 10px 12px; -fx-background-radius: 8; -fx-cursor: hand; -fx-border-width: 0; -fx-pref-width: 224px; }",
-        ".nav-item:hover { -fx-background-color: rgba(255,255,255,0.06); -fx-text-fill: #cbd5e1; }",
-        ".nav-item:hover .svg-icon { -fx-stroke: #cbd5e1; }",
-        ".nav-item:selected { -fx-background-color: rgba(13,148,136,0.15); -fx-text-fill: #2dd4bf; }",
-        ".nav-item:selected .svg-icon { -fx-stroke: #2dd4bf; }",
-        ".nav-item-icon { -fx-font-size: 16px; -fx-pref-width: 24px; -fx-text-alignment: CENTER; }",
+        ".nav-item { -fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-font-weight: 500; -fx-alignment: CENTER_LEFT; -fx-padding: 8px 10px; -fx-background-radius: 6; -fx-cursor: hand; -fx-border-width: 0; -fx-pref-width: 200px; }",
+        ".nav-item:hover { -fx-background-color: rgba(255,255,255,0.06); -fx-text-fill: #e2e8f0; }",
+        ".nav-item:hover .svg-icon { -fx-stroke: #e2e8f0; }",
+        ".nav-item:selected { -fx-background-color: rgba(37,99,235,0.15); -fx-text-fill: #60a5fa; }",
+        ".nav-item:selected .svg-icon { -fx-stroke: #60a5fa; }",
+        ".nav-item-icon { -fx-font-size: 14px; -fx-pref-width: 22px; -fx-text-alignment: CENTER; }",
 
         // ─── 顶栏 ────────────────────────────
-        ".topbar { -fx-background-color: #ffffff; -fx-pref-height: 60px; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 20px; -fx-spacing: 12px; }",
-        ".topbar-search { -fx-background-color: #f8fafc; -fx-text-fill: #334155; -fx-border-color: #e2e8f0; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 12px; -fx-font-size: 13px; -fx-pref-height: 38px; -fx-pref-width: 280px; }",
-        ".topbar-search:focused { -fx-background-color: #ffffff; -fx-border-color: #0d9488; -fx-effect: dropshadow(gaussian, rgba(13,148,136,0.08), 6, 0, 0, 0); }",
-        ".conn-selector { -fx-background-color: #0f766e; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: 500; -fx-padding: 0px 12px; -fx-background-radius: 100; -fx-border-width: 0; -fx-pref-height: 36px; -fx-min-width: 200px; }",
-        ".conn-selector .list-cell { -fx-text-fill: #334155; -fx-font-size: 13px; }",
-        ".btn-disconnect { -fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-cursor: hand; -fx-border-color: #334155; -fx-border-radius: 6; -fx-border-width: 1; -fx-padding: 6px 16px; -fx-font-size: 12px; }",
-        ".btn-disconnect:hover { -fx-background-color: #1e293b; -fx-text-fill: #e2e8f0; }",
+        ".topbar { -fx-background-color: #0b1120; -fx-pref-height: 48px; -fx-border-color: #1e293b; -fx-border-width: 0 0 1 0; -fx-alignment: CENTER_LEFT; -fx-padding: 0 16px; -fx-spacing: 10px; }",
+        ".topbar-search { -fx-background-color: #1e293b; -fx-text-fill: #e2e8f0; -fx-border-color: #334155; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 10px; -fx-font-size: 12px; -fx-pref-height: 32px; -fx-pref-width: 240px; }",
+        ".topbar-search:focused { -fx-background-color: #0f172a; -fx-border-color: #3b82f6; -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.12), 4, 0, 0, 0); }",
+        ".conn-selector { -fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: 500; -fx-padding: 0px 10px; -fx-background-radius: 100; -fx-border-width: 0; -fx-pref-height: 28px; -fx-min-width: 180px; }",
+        ".conn-selector .list-cell { -fx-text-fill: #334155; -fx-font-size: 12px; }",
+        ".btn-disconnect { -fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-cursor: hand; -fx-border-color: #475569; -fx-border-radius: 6; -fx-border-width: 1; -fx-padding: 5px 12px; -fx-font-size: 12px; }",
+        ".btn-disconnect:hover { -fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: #ffffff; }",
+        ".btn-ghost-top { -fx-background-color: transparent; -fx-text-fill: #e2e8f0; -fx-cursor: hand; -fx-background-radius: 6; -fx-border-color: #475569; -fx-border-width: 1; -fx-border-radius: 6; -fx-padding: 5px 12px; -fx-font-size: 12px; }",
+        ".btn-ghost-top:hover { -fx-background-color: rgba(255,255,255,0.08); -fx-text-fill: #ffffff; }",
 
         // ─── 列表面板 ────────────────────────
-        ".list-panel { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0; -fx-pref-width: 270px; }",
-        ".panel-header { -fx-text-fill: #0f172a; -fx-font-family: 'Space Grotesk','Helvetica Neue',sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 20px 16px 12px 16px; }",
-        ".fav-list, .left-list { -fx-background-color: transparent; -fx-cell-size: 38px; -fx-font-size: 13px; }",
-        ".fav-list .list-cell, .left-list .list-cell { -fx-background-color: transparent; -fx-text-fill: #334155; -fx-padding: 6px 14px; -fx-cursor: hand; }",
+        ".list-panel { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0; -fx-pref-width: 260px; }",
+        ".panel-header { -fx-text-fill: #0f172a; -fx-font-family: 'Space Grotesk','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12px 12px 8px 12px; }",
+        ".fav-list, .left-list { -fx-background-color: transparent; -fx-cell-size: 32px; -fx-font-size: 12px; }",
+        ".fav-list .list-cell, .left-list .list-cell { -fx-background-color: transparent; -fx-text-fill: #334155; -fx-padding: 4px 10px; -fx-cursor: hand; }",
         ".fav-list .list-cell:hover, .left-list .list-cell:hover { -fx-background-color: #f1f5f9; }",
-        ".fav-list .list-cell:selected, .left-list .list-cell:selected { -fx-background-color: #f0fdfa; -fx-text-fill: #115e59; -fx-font-weight: bold; }",
+        ".fav-list .list-cell:selected, .left-list .list-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; }",
 
         // ─── 输入框 ──────────────────────────
-        ".text-input { -fx-background-color: #ffffff; -fx-text-fill: #334155; -fx-border-color: #e2e8f0; -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 0 12px; -fx-font-size: 14px; -fx-pref-height: 38px; }",
-        ".text-input:focused { -fx-border-color: #0d9488; -fx-effect: dropshadow(gaussian, rgba(13,148,136,0.08), 6, 0, 0, 0); }",
+        ".text-input { -fx-background-color: #ffffff; -fx-text-fill: #334155; -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 10px; -fx-font-size: 13px; -fx-pref-height: 32px; }",
+        ".text-input:focused { -fx-border-color: #2563eb; -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.08), 4, 0, 0, 0); }",
         ".text-input:disabled { -fx-background-color: #f8fafc; -fx-text-fill: #cbd5e1; }",
-        ".search-input { -fx-background-color: #f8fafc; -fx-text-fill: #334155; -fx-border-color: transparent; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 12px; -fx-font-size: 13px; -fx-pref-height: 34px; }",
-        ".search-input:focused { -fx-background-color: #ffffff; -fx-border-color: #0d9488; }",
-        ".form-label { -fx-text-fill: #475569; -fx-font-size: 13px; -fx-pref-width: 90px; -fx-alignment: CENTER_LEFT; -fx-font-weight: 500; }",
+        ".search-input { -fx-background-color: #f8fafc; -fx-text-fill: #334155; -fx-border-color: transparent; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 10px; -fx-font-size: 12px; -fx-pref-height: 30px; }",
+        ".search-input:focused { -fx-background-color: #ffffff; -fx-border-color: #2563eb; }",
+        ".form-label { -fx-text-fill: #475569; -fx-font-size: 12px; -fx-pref-width: 80px; -fx-alignment: CENTER_LEFT; -fx-font-weight: 500; }",
 
         // ─── 按钮 ────────────────────────────
-        ".btn-primary { -fx-background-color: #0f766e; -fx-text-fill: white; -fx-font-weight: 500; -fx-background-radius: 10; -fx-border-width: 0; -fx-padding: 0 16px; -fx-cursor: hand; -fx-pref-height: 38px; -fx-font-size: 14px; }",
-        ".btn-primary:hover { -fx-background-color: #115e59; }",
-        ".btn-primary:disabled { -fx-background-color: #99f6e4; }",
-        ".btn-secondary { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-border-color: #e2e8f0; -fx-border-width: 1.5; -fx-background-radius: 10; -fx-padding: 0 16px; -fx-cursor: hand; -fx-pref-height: 38px; -fx-font-size: 14px; }",
-        ".btn-secondary:hover { -fx-border-color: #cbd5e1; }",
-        ".btn-ghost { -fx-background-color: transparent; -fx-text-fill: #475569; -fx-cursor: hand; -fx-background-radius: 8; -fx-padding: 6px 14px; -fx-font-size: 13px; -fx-border-width: 0; }",
+        ".btn-primary { -fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: 500; -fx-background-radius: 6; -fx-border-width: 0; -fx-padding: 0 12px; -fx-cursor: hand; -fx-pref-height: 32px; -fx-font-size: 13px; }",
+        ".btn-primary:hover { -fx-background-color: #1d4ed8; }",
+        ".btn-primary:disabled { -fx-background-color: #93c5fd; }",
+        ".btn-secondary { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-background-radius: 6; -fx-padding: 0 12px; -fx-cursor: hand; -fx-pref-height: 32px; -fx-font-size: 13px; }",
+        ".btn-secondary:hover { -fx-border-color: #9ca3af; -fx-background-color: #f9fafb; }",
+        ".btn-ghost { -fx-background-color: transparent; -fx-text-fill: #475569; -fx-cursor: hand; -fx-background-radius: 6; -fx-padding: 5px 12px; -fx-font-size: 12px; -fx-border-width: 0; }",
         ".btn-ghost:hover { -fx-background-color: #f1f5f9; }",
-        ".btn-danger { -fx-background-color: #ffffff; -fx-text-fill: #ef4444; -fx-border-color: #fee2e2; -fx-border-width: 1.5; -fx-background-radius: 10; -fx-padding: 0 16px; -fx-cursor: hand; -fx-pref-height: 38px; -fx-font-size: 14px; }",
+        ".btn-danger { -fx-background-color: #ffffff; -fx-text-fill: #ef4444; -fx-border-color: #fee2e2; -fx-border-width: 1; -fx-background-radius: 6; -fx-padding: 0 12px; -fx-cursor: hand; -fx-pref-height: 32px; -fx-font-size: 13px; }",
         ".btn-danger:hover { -fx-background-color: #fee2e2; }",
-        ".btn-icon { -fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-cursor: hand; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-min-width: 36px; -fx-min-height: 36px; -fx-font-size: 16px; }",
+        ".btn-icon { -fx-background-color: transparent; -fx-text-fill: #64748b; -fx-cursor: hand; -fx-background-radius: 6; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 6; -fx-min-width: 30px; -fx-min-height: 30px; -fx-font-size: 14px; }",
         ".btn-icon:hover { -fx-background-color: #f1f5f9; }",
-        ".btn-tool { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-cursor: hand; -fx-background-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-min-width: 36px; -fx-min-height: 32px; -fx-font-size: 13px; -fx-padding: 0 10px; }",
-        ".btn-tool:hover { -fx-background-color: #f1f5f9; }",
-        ".btn-sm { -fx-pref-height: 32px; -fx-padding: 0 12px; -fx-font-size: 12px; -fx-background-radius: 8; }",
+        ".btn-tool { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-cursor: hand; -fx-background-radius: 6; -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 6; -fx-min-width: 30px; -fx-min-height: 26px; -fx-font-size: 12px; -fx-padding: 0 8px; }",
+        ".btn-tool:hover { -fx-background-color: #f9fafb; }",
+        ".btn-sm { -fx-pref-height: 28px; -fx-padding: 0 10px; -fx-font-size: 12px; -fx-background-radius: 6; }",
 
         // ─── 复选框（轻盈风格）─────────────────
-        ".check-box { -fx-text-fill: #64748b; -fx-font-size: 13px; }",
-        ".check-box .box { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-border-radius: 5; -fx-background-radius: 5; -fx-background-color: #ffffff; -fx-pref-width: 18px; -fx-pref-height: 18px; -fx-padding: 2px; }",
-        ".check-box:hover .box { -fx-border-color: #99f6e4; -fx-background-color: #f0fdfa; }",
-        ".check-box:selected .box { -fx-background-color: #14b8a6; -fx-border-color: #14b8a6; }",
-        ".check-box:selected .mark { -fx-background-color: #ffffff; }",
-        ".check-box:selected { -fx-text-fill: #0f766e; }",
-        ".check-filter { -fx-text-fill: #64748b; -fx-font-size: 12px; }",
-        ".check-filter .box { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-pref-width: 16px; -fx-pref-height: 16px; }",
-        ".check-filter:hover .box { -fx-border-color: #99f6e4; -fx-background-color: #f0fdfa; }",
-        ".check-filter:selected .box { -fx-background-color: #14b8a6; -fx-border-color: #14b8a6; }",
+        ".check-box { -fx-text-fill: #475569; -fx-font-size: 12px; }",
+        ".check-box .box { -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-background-color: #ffffff; -fx-pref-width: 14px; -fx-pref-height: 14px; -fx-padding: 2px; }",
+        ".check-box:hover .box { -fx-border-color: #3b82f6; -fx-background-color: #eff6ff; }",
+        ".check-box:selected .box { -fx-background-color: #2563eb; -fx-border-color: #2563eb; }",
+        ".check-box:selected .mark { -fx-background-color: #ffffff; -fx-pref-width: 8px; -fx-pref-height: 8px; }",
+        ".check-box:selected { -fx-text-fill: #1d4ed8; }",
+        ".check-filter { -fx-text-fill: #64748b; -fx-font-size: 11px; }",
+        ".check-filter .box { -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 3; -fx-pref-width: 14px; -fx-pref-height: 14px; }",
+        ".check-filter:hover .box { -fx-border-color: #3b82f6; -fx-background-color: #eff6ff; }",
+        ".check-filter:selected .box { -fx-background-color: #2563eb; -fx-border-color: #2563eb; }",
         ".check-filter:selected .mark { -fx-background-color: #ffffff; }",
-        ".check-filter:selected { -fx-text-fill: #0f766e; }",
+        ".check-filter:selected { -fx-text-fill: #1d4ed8; }",
 
         // ─── Tab ─────────────────────────────
         ".detail-tabs { -fx-background-color: #ffffff; }",
         ".detail-tabs .tab-header-area { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; }",
         ".detail-tabs .tab-header-background { -fx-background-color: transparent; }",
-        ".detail-tabs .tab { -fx-background-color: transparent; -fx-padding: 10px 18px; -fx-cursor: hand; }",
-        ".detail-tabs .tab-label { -fx-text-fill: #475569; -fx-font-size: 13px; }",
-        ".detail-tabs .tab:selected .tab-label { -fx-text-fill: #0f766e; -fx-font-weight: bold; }",
+        ".detail-tabs .tab { -fx-background-color: transparent; -fx-padding: 8px 14px; -fx-cursor: hand; }",
+        ".detail-tabs .tab-label { -fx-text-fill: #475569; -fx-font-size: 12px; }",
+        ".detail-tabs .tab:selected .tab-label { -fx-text-fill: #2563eb; -fx-font-weight: bold; }",
         ".detail-tabs .tab:hover { -fx-background-color: #f1f5f9; }",
 
         // ─── 表格 ────────────────────────────
-        ".table-view { -fx-background-color: #ffffff; -fx-border-color: transparent; -fx-table-cell-border-color: #f1f5f9; }",
-        ".table-view .column-header { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-pref-height: 44px; }",
-        ".table-view .column-header .label { -fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold; -fx-alignment: CENTER-LEFT; -fx-padding: 0 16px; }",
-        ".table-view .table-row-cell { -fx-cell-size: 40px; -fx-text-fill: #334155; -fx-font-size: 13px; }",
+        ".table-view { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-table-cell-border-color: #e2e8f0; }",
+        ".table-view .column-header { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 1 0; -fx-pref-height: 30px; }",
+        ".table-view .column-header .label { -fx-text-fill: #475569; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10px; }",
+        ".table-view .table-row-cell { -fx-cell-size: 28px; -fx-text-fill: #334155; -fx-font-size: 12px; }",
         ".table-view .table-row-cell:odd { -fx-background-color: #f8fafc; }",
-        ".table-view .table-row-cell:selected { -fx-background-color: #0d9488; -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; }",
         ".table-view .table-row-cell:selected .table-cell { -fx-text-fill: #ffffff; }",
-        ".table-view .table-row-cell:focused { -fx-background-color: #0d9488; -fx-text-fill: #ffffff; }",
-        ".table-view .table-row-cell:selected:focused { -fx-background-color: #0f766e; -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:focused { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; }",
+        ".table-view .table-row-cell:selected:focused { -fx-background-color: #1d4ed8; -fx-text-fill: #ffffff; }",
         ".table-view .table-cell:focused { -fx-background-color: transparent; -fx-text-fill: inherit; }",
-        ".table-view .table-cell { -fx-padding: 0 16px; -fx-alignment: CENTER-LEFT; }",
-        ".table-view .placeholder .label { -fx-text-fill: #cbd5e1; -fx-font-size: 14px; }",
+        ".table-view .table-cell { -fx-padding: 0 10px; -fx-alignment: CENTER-LEFT; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0; }",
+        ".table-view .placeholder .label { -fx-text-fill: #94a3b8; -fx-font-size: 12px; }",
 
         // ─── 指标卡 ──────────────────────────
-        ".metric-card { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 20px; -fx-cursor: hand; }",
-        ".metric-card:hover { -fx-border-color: #5eead4; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 8, 0, 0, 2); }",
-        ".metric-label { -fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-font-weight: 600; -fx-letter-spacing: 0.04em; }",
-        ".metric-value { -fx-text-fill: #0f172a; -fx-font-family: 'Space Grotesk','Helvetica Neue',sans-serif; -fx-font-size: 32px; -fx-font-weight: bold; }",
-        ".metric-trend { -fx-text-fill: #10b981; -fx-font-size: 12px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
-        ".metric-trend-warn { -fx-text-fill: #f59e0b; -fx-font-size: 12px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
+        ".metric-card { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16px; -fx-cursor: hand; }",
+        ".metric-card:hover { -fx-border-color: #3b82f6; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 6, 0, 0, 2); }",
+        ".metric-label { -fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-weight: 600; -fx-letter-spacing: 0.04em; }",
+        ".metric-value { -fx-text-fill: #0f172a; -fx-font-family: 'Space Grotesk','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 28px; -fx-font-weight: bold; }",
+        ".metric-trend { -fx-text-fill: #10b981; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
+        ".metric-trend-warn { -fx-text-fill: #f59e0b; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
 
         // ─── 状态徽章 ────────────────────────
-        ".badge { -fx-font-size: 12px; -fx-font-weight: 600; -fx-padding: 3px 10px; -fx-background-radius: 100; }",
+        ".badge { -fx-font-size: 11px; -fx-font-weight: 600; -fx-padding: 2px 6px; -fx-background-radius: 100; }",
         ".badge-success { -fx-background-color: #d1fae5; -fx-text-fill: #047857; }",
         ".badge-warning { -fx-background-color: #fef3c7; -fx-text-fill: #b45309; }",
         ".badge-error { -fx-background-color: #fee2e2; -fx-text-fill: #b91c1c; }",
@@ -339,26 +341,26 @@ public class MainApp extends Application {
         ".badge-neutral { -fx-background-color: #f1f5f9; -fx-text-fill: #475569; }",
 
         // ─── KV 配置行 ───────────────────────
-        ".kv-row { -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1 0; -fx-pref-height: 36px; -fx-alignment: CENTER_LEFT; }",
-        ".kv-row:hover { -fx-background-color: #f0fdfa; }",
-        ".kv-key { -fx-text-fill: #334155; -fx-font-size: 13px; -fx-padding: 0 16px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
-        ".kv-val { -fx-text-fill: #0d9488; -fx-font-size: 13px; -fx-alignment: CENTER_RIGHT; -fx-padding: 0 16px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
+        ".kv-row { -fx-border-color: #f1f5f9; -fx-border-width: 0 0 1 0; -fx-pref-height: 30px; -fx-alignment: CENTER_LEFT; }",
+        ".kv-row:hover { -fx-background-color: #eff6ff; }",
+        ".kv-key { -fx-text-fill: #334155; -fx-font-size: 12px; -fx-padding: 0 10px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
+        ".kv-val { -fx-text-fill: #2563eb; -fx-font-size: 12px; -fx-alignment: CENTER_RIGHT; -fx-padding: 0 10px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
 
         // ─── 工具栏 ──────────────────────────
-        ".detail-toolbar { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-padding: 10px 16px; -fx-alignment: CENTER_LEFT; -fx-spacing: 8px; }",
+        ".detail-toolbar { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-padding: 8px 12px; -fx-alignment: CENTER_LEFT; -fx-spacing: 6px; }",
 
         // ─── 消息 ────────────────────────────
-        ".msg-list { -fx-background-color: #ffffff; -fx-cell-size: 34px; -fx-font-size: 12px; }",
-        ".msg-list .list-cell { -fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 6px 14px; -fx-cursor: hand; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
+        ".msg-list { -fx-background-color: #ffffff; -fx-cell-size: 30px; -fx-font-size: 12px; }",
+        ".msg-list .list-cell { -fx-background-color: transparent; -fx-text-fill: #475569; -fx-padding: 4px 10px; -fx-cursor: hand; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
         ".msg-list .list-cell:hover { -fx-background-color: #f1f5f9; }",
-        ".msg-list .list-cell:selected { -fx-background-color: #f0fdfa; -fx-text-fill: #0f766e; }",
-        ".radio-btn { -fx-text-fill: #64748b; -fx-font-size: 12px; }",
-        ".radio-btn .radio { -fx-border-color: #d1d5db; -fx-border-width: 1.5; -fx-border-radius: 9; -fx-background-radius: 9; -fx-background-color: #ffffff; -fx-pref-width: 16px; -fx-pref-height: 16px; -fx-padding: 3px; }",
-        ".radio-btn:hover .radio { -fx-border-color: #99f6e4; -fx-background-color: #f0fdfa; }",
-        ".radio-btn:selected .radio { -fx-background-color: #14b8a6; -fx-border-color: #14b8a6; }",
-        ".radio-btn:selected .dot { -fx-background-color: #ffffff; -fx-pref-width: 6px; -fx-pref-height: 6px; }",
-        ".radio-btn:selected { -fx-text-fill: #0f766e; }",
-        ".combo-box { -fx-font-size: 12px; -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 6; -fx-background-radius: 6; }",
+        ".msg-list .list-cell:selected { -fx-background-color: #2563eb; -fx-text-fill: #ffffff; }",
+        ".radio-btn { -fx-text-fill: #475569; -fx-font-size: 12px; }",
+        ".radio-btn .radio { -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-background-color: #ffffff; -fx-pref-width: 14px; -fx-pref-height: 14px; -fx-padding: 2px; }",
+        ".radio-btn:hover .radio { -fx-border-color: #3b82f6; -fx-background-color: #eff6ff; }",
+        ".radio-btn:selected .radio { -fx-background-color: #2563eb; -fx-border-color: #2563eb; }",
+        ".radio-btn:selected .dot { -fx-background-color: #ffffff; -fx-pref-width: 5px; -fx-pref-height: 5px; }",
+        ".radio-btn:selected { -fx-text-fill: #1d4ed8; }",
+        ".combo-box { -fx-font-size: 12px; -fx-background-color: #ffffff; -fx-border-color: #d1d5db; -fx-border-radius: 6; -fx-background-radius: 6; -fx-pref-height: 26px; }",
 
         // ─── 状态文本 ────────────────────────
         ".status-ok { -fx-text-fill: #10b981; }",
@@ -366,31 +368,32 @@ public class MainApp extends Application {
         ".status-wait { -fx-text-fill: #f59e0b; }",
 
         // ─── 状态栏 ──────────────────────────
-        ".status-bar { -fx-background-color: #f8fafc; -fx-text-fill: #94a3b8; -fx-padding: 8px 16px; -fx-font-size: 12px; -fx-pref-height: 36px; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0; -fx-alignment: CENTER_LEFT; }",
-        ".meta-bar { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0; -fx-padding: 8px 16px; -fx-alignment: CENTER_LEFT; -fx-spacing: 16px; }",
-        ".meta-label { -fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
+        ".status-bar { -fx-background-color: #f8fafc; -fx-text-fill: #64748b; -fx-padding: 6px 12px; -fx-font-size: 11px; -fx-pref-height: 28px; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0; -fx-alignment: CENTER_LEFT; }",
+        ".meta-bar { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0; -fx-padding: 6px 12px; -fx-alignment: CENTER_LEFT; -fx-spacing: 12px; }",
+        ".meta-label { -fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; }",
 
         // ─── 代码区 ──────────────────────────
-        ".code-area { -fx-control-inner-background: #0f172a; -fx-text-fill: #cdd6f4; -fx-font-family: 'JetBrains Mono','SF Mono','Menlo',monospace; -fx-font-size: 13px; }",
+        ".code-area { -fx-control-inner-background: #0f172a; -fx-text-fill: #cdd6f4; -fx-font-family: 'JetBrains Mono','SF Mono','Menlo',monospace; -fx-font-size: 12px; }",
 
         // ─── 滚动条 ──────────────────────────
-        ".scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 6px; }",
-        ".scroll-bar:vertical .thumb { -fx-background-color: #cbd5e1; -fx-background-radius: 3; }",
+        ".scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 8px; }",
+        ".scroll-bar:vertical .thumb { -fx-background-color: #cbd5e1; -fx-background-radius: 4; }",
         ".scroll-bar:vertical .thumb:hover { -fx-background-color: #94a3b8; }",
         ".scroll-bar:vertical .track { -fx-background-color: transparent; }",
         ".scroll-bar:vertical .increment-button, .scroll-bar:vertical .decrement-button { -fx-pref-height: 0; -fx-opacity: 0; }",
 
         // ─── Dialog 弹窗 ────────────────────
-        ".dialog-pane { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; }",
-        ".dialog-pane .header-panel { -fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; }",
-        ".dialog-pane .header-panel .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }",
-        ".dialog-pane .content { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; }",
-        ".dialog-pane .content .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-text-fill: #334155; }",
-        ".dialog-pane .button-bar .button { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: 500; -fx-background-radius: 10; -fx-padding: 0 16px; -fx-pref-height: 38px; }",
-        ".dialog-pane .button-bar .button:default { -fx-background-color: #0f766e; -fx-text-fill: white; }",
-        ".dialog-pane .button-bar .button:default:hover { -fx-background-color: #115e59; }",
-        ".dialog-pane .button-bar .button:not(:default) { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-border-color: #e2e8f0; -fx-border-width: 1.5; }",
-        ".dialog-pane .button-bar .button:not(:default):hover { -fx-border-color: #cbd5e1; }"
+        ".dialog-pane { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-background-color: #ffffff; }",
+        ".dialog-pane .header-panel { -fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-padding: 12px 16px; }",
+        ".dialog-pane .header-panel .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }",
+        ".dialog-pane .content { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-padding: 12px 16px; }",
+        ".dialog-pane .content .label { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-text-fill: #334155; }",
+        ".dialog-pane .button-bar { -fx-padding: 8px 16px 12px 16px; }",
+        ".dialog-pane .button-bar .button { -fx-font-family: 'Inter','Helvetica Neue','Arial Unicode MS','PingFang SC',sans-serif; -fx-font-size: 13px; -fx-font-weight: 500; -fx-background-radius: 6; -fx-padding: 0 12px; -fx-pref-height: 30px; }",
+        ".dialog-pane .button-bar .button:default { -fx-background-color: #2563eb; -fx-text-fill: white; }",
+        ".dialog-pane .button-bar .button:default:hover { -fx-background-color: #1d4ed8; }",
+        ".dialog-pane .button-bar .button:not(:default) { -fx-background-color: #ffffff; -fx-text-fill: #475569; -fx-border-color: #d1d5db; -fx-border-width: 1; }",
+        ".dialog-pane .button-bar .button:not(:default):hover { -fx-background-color: #f9fafb; -fx-border-color: #9ca3af; }"
     );
 
     // ═══ 启动 ═══
@@ -619,28 +622,28 @@ public class MainApp extends Application {
     }
 
     private VBox buildConnectionForm() {
-        VBox p = new VBox(16); p.setPadding(new Insets(48, 56, 48, 56));
+        VBox p = new VBox(12); p.setPadding(new Insets(24, 32, 24, 32));
         p.setStyle("-fx-background-color: " + N_50 + ";"); HBox.setHgrow(p, Priority.ALWAYS);
 
         // 标题
-        StackPane logoIcon = svgIcon(IC_ROCKET, 28, T_600);
+        StackPane logoIcon = svgIcon(IC_ROCKET, 24, T_600);
         Label t = new Label("连接配置");
-        t.setStyle("-fx-font-family: " + FONT_DISPLAY + "; -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: " + T_700 + ";");
-        p.getChildren().add(new HBox(12, logoIcon, t));
+        t.setStyle("-fx-font-family: " + FONT_DISPLAY + "; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: " + T_700 + ";");
+        p.getChildren().add(new HBox(10, logoIcon, t));
 
         // 表单字段
-        p.getChildren().add(formField("名称", connNameField)); connNameField.getStyleClass().add("text-input"); connNameField.setPrefWidth(360);
-        p.getChildren().add(formField("NameServer", connNamesrvField)); connNamesrvField.getStyleClass().add("text-input"); connNamesrvField.setPrefWidth(360);
+        p.getChildren().add(formField("名称", connNameField)); connNameField.getStyleClass().add("text-input"); connNameField.setPrefWidth(320);
+        p.getChildren().add(formField("NameServer", connNamesrvField)); connNamesrvField.getStyleClass().add("text-input"); connNamesrvField.setPrefWidth(320);
 
         // 复选框行
-        HBox chk = new HBox(24, authCheckBox, tlsCheckBox, nsConfigCheckBox); chk.setPadding(new Insets(2,0,2,0));
+        HBox chk = new HBox(16, authCheckBox, tlsCheckBox, nsConfigCheckBox); chk.setPadding(new Insets(2,0,2,0));
         authCheckBox.getStyleClass().add("check-box"); tlsCheckBox.getStyleClass().add("check-box"); nsConfigCheckBox.getStyleClass().add("check-box");
         nsConfigCheckBox.selectedProperty().addListener((o,ov,v) -> { kvConfigPanelRef.setVisible(v); kvConfigPanelRef.setManaged(v); });
         p.getChildren().add(chk);
 
         // 认证字段
-        p.getChildren().add(formField("AccessKey", accessKeyField)); accessKeyField.getStyleClass().add("text-input"); accessKeyField.setPrefWidth(360); accessKeyField.setDisable(true);
-        p.getChildren().add(formField("SecretKey", secretKeyField)); secretKeyField.getStyleClass().add("text-input"); secretKeyField.setPrefWidth(360); secretKeyField.setDisable(true);
+        p.getChildren().add(formField("AccessKey", accessKeyField)); accessKeyField.getStyleClass().add("text-input"); accessKeyField.setPrefWidth(320); accessKeyField.setDisable(true);
+        p.getChildren().add(formField("SecretKey", secretKeyField)); secretKeyField.getStyleClass().add("text-input"); secretKeyField.setPrefWidth(320); secretKeyField.setDisable(true);
         authCheckBox.selectedProperty().addListener((o,ov,v) -> { accessKeyField.setDisable(!v); secretKeyField.setDisable(!v); });
 
         // 按钮行
@@ -648,8 +651,8 @@ public class MainApp extends Application {
         connectBtn.getStyleClass().add("btn-primary"); connectBtn.setOnAction(e -> doConnect());
         Button flush = new Button("清空"); flush.getStyleClass().add("btn-secondary");
         flush.setOnAction(e -> resetFormToDefault());
-        br.getChildren().addAll(connectBtn, flush, connStatusLabel); br.setPadding(new Insets(12,0,0,0));
-        connStatusLabel.setStyle("-fx-text-fill: " + N_400 + "; -fx-font-size: 13px;");
+        br.getChildren().addAll(connectBtn, flush, connStatusLabel); br.setPadding(new Insets(8,0,0,0));
+        connStatusLabel.setStyle("-fx-text-fill: " + N_400 + "; -fx-font-size: 12px;");
         p.getChildren().add(br);
 
         p.getChildren().add(new Region() {{ VBox.setVgrow(this, Priority.ALWAYS); }});
@@ -718,7 +721,7 @@ public class MainApp extends Application {
         });
 
         // 断开按钮 — 紧接在连接选择器后面
-        Button disc = new Button("断开"); disc.setGraphic(svgIcon(IC_POWER, 14, N_500));
+        Button disc = new Button("断开"); disc.setGraphic(svgIcon(IC_POWER, 14, "#e2e8f0"));
         disc.setContentDisplay(javafx.scene.control.ContentDisplay.LEFT);
         disc.getStyleClass().add("btn-disconnect");
         disc.setOnAction(e -> doDisconnect());
@@ -726,10 +729,9 @@ public class MainApp extends Application {
         Region spacer = new Region(); HBox.setHgrow(spacer, Priority.ALWAYS);
 
         // 连接管理按钮 — 右侧，点击回到连接页面
-        Button connMgmt = new Button("连接管理"); connMgmt.setGraphic(svgIcon(IC_SETTINGS, 14, N_500));
+        Button connMgmt = new Button("连接管理"); connMgmt.setGraphic(svgIcon(IC_SETTINGS, 14, "#e2e8f0"));
         connMgmt.setContentDisplay(javafx.scene.control.ContentDisplay.LEFT);
-        connMgmt.getStyleClass().add("btn-ghost");
-        connMgmt.setStyle("-fx-border-color: " + N_200 + "; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;");
+        connMgmt.getStyleClass().add("btn-ghost-top");
         connMgmt.setOnAction(e -> doDisconnect());
 
         topbar.getChildren().addAll(connSelector, disc, spacer, connMgmt);
@@ -746,9 +748,9 @@ public class MainApp extends Application {
         // 标题行：标题 + 弹簧 + 刷新按钮
         HBox titleRow = new HBox(); titleRow.getStyleClass().add("panel-header");
         titleRow.setAlignment(Pos.CENTER_LEFT);
-        leftListTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-family: 'Space Grotesk','Helvetica Neue',sans-serif; -fx-font-size: 16px; -fx-font-weight: bold;");
+        leftListTitle.setStyle("-fx-text-fill: #0f172a; -fx-font-family: 'Space Grotesk','Helvetica Neue',sans-serif; -fx-font-size: 14px; -fx-font-weight: bold;");
         Region titleSpring = new Region(); HBox.setHgrow(titleSpring, Priority.ALWAYS);
-        Button ref = new Button(); ref.setGraphic(svgIcon(IC_REFRESH, 16, N_500));
+        Button ref = new Button(); ref.setGraphic(svgIcon(IC_REFRESH, 14, N_500));
         ref.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-cursor: hand; -fx-padding: 4px;");
         ref.setOnAction(e -> refreshCurrentView());
         titleRow.getChildren().addAll(leftListTitle, titleSpring, ref);
@@ -756,7 +758,7 @@ public class MainApp extends Application {
 
         // 搜索框 — 输入关键字自动过滤列表
         TextField search = new TextField(); search.setPromptText("输入关键字过滤..."); search.getStyleClass().add("search-input");
-        HBox sw = new HBox(search); sw.setPadding(new Insets(0,12,10,12)); HBox.setHgrow(search, Priority.ALWAYS);
+        HBox sw = new HBox(search); sw.setPadding(new Insets(0,10,6,10)); HBox.setHgrow(search, Priority.ALWAYS);
         listPanel.getChildren().add(sw);
 
         // 搜索框实时过滤逻辑
@@ -768,7 +770,7 @@ public class MainApp extends Application {
 
         // Topic 分类过滤器（仅 Topic 视图可见）
         HBox filterRow = new HBox(10); filterRow.setAlignment(Pos.CENTER_LEFT);
-        filterRow.setPadding(new Insets(10,12,10,12));
+        filterRow.setPadding(new Insets(6,10,6,10));
         filterSystem.getStyleClass().add("check-filter"); filterSystem.setSelected(true);
         filterRetry.getStyleClass().add("check-filter"); filterRetry.setSelected(true);
         filterDlq.getStyleClass().add("check-filter"); filterDlq.setSelected(true);
@@ -787,7 +789,7 @@ public class MainApp extends Application {
         // 状态栏
         HBox statusBar = new HBox(16); statusBar.getStyleClass().add("status-bar");
         statusBar.getChildren().addAll(bottomStatusBar);
-        statusBar.setPrefHeight(36);
+        statusBar.setPrefHeight(28);
         detailPanel.getChildren().add(statusBar);
 
         // 初始状态：过滤器不可见（连接后默认进驾驶舱）
@@ -1783,7 +1785,7 @@ public class MainApp extends Application {
         searchField.setPromptText("输入关键字过滤 " + filterCol + "...");
         searchField.getStyleClass().add("search-input");
         HBox searchWrap = new HBox(searchField);
-        searchWrap.setPadding(new Insets(12, 12, 8, 12));
+        searchWrap.setPadding(new Insets(8, 10, 4, 10));
         HBox.setHgrow(searchField, Priority.ALWAYS);
         box.getChildren().add(searchWrap);
 
@@ -1904,7 +1906,7 @@ public class MainApp extends Application {
         VBox box = new VBox(0); box.setStyle("-fx-background-color: #ffffff;");
 
         // 工具栏
-        HBox toolbar = new HBox(8); toolbar.getStyleClass().add("detail-toolbar");
+        HBox toolbar = new HBox(6); toolbar.getStyleClass().add("detail-toolbar");
         Button play = new Button("\u25B6 加载"); play.getStyleClass().add("btn-tool");
         Button clear = new Button("\u2716 清空"); clear.getStyleClass().add("btn-tool");
         Separator sep = new Separator(javafx.geometry.Orientation.VERTICAL);
@@ -1971,7 +1973,7 @@ public class MainApp extends Application {
         msgTable.setVisible(false); msgTable.setManaged(false);
 
         VBox detailBox = new VBox();
-        HBox fmtBar = new HBox(8); fmtBar.setPadding(new Insets(8,12,8,12)); fmtBar.setAlignment(Pos.CENTER_LEFT);
+        HBox fmtBar = new HBox(8); fmtBar.setPadding(new Insets(6,10,6,10)); fmtBar.setAlignment(Pos.CENTER_LEFT);
         fmtBar.setStyle("-fx-background-color: " + N_50 + "; -fx-border-color: " + N_200 + "; -fx-border-width: 0 0 1 0;");
         ComboBox<String> fmtBox = new ComboBox<>(); fmtBox.getItems().addAll("JSON","RAW","XML","HEX"); fmtBox.setValue("JSON"); fmtBox.getStyleClass().add("combo-box");
         Button copyBtn = new Button("复制"); copyBtn.getStyleClass().add("btn-ghost");
@@ -2512,7 +2514,7 @@ public class MainApp extends Application {
     }
 
     private HBox formField(String label, TextField field) {
-        HBox r = new HBox(); r.setAlignment(Pos.CENTER_LEFT);
+        HBox r = new HBox(8); r.setAlignment(Pos.CENTER_LEFT);
         r.getChildren().addAll(new Label(label) {{ getStyleClass().add("form-label"); }}, field);
         return r;
     }
