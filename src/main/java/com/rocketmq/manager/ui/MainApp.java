@@ -1086,31 +1086,49 @@ public class MainApp extends Application {
         // 停止驾驶舱刷新定时器
         if (dashboardTimeline != null) { dashboardTimeline.stop(); dashboardTimeline = null; }
         setListPanelVisible(true);
-        // Broker 列表 — 自定义 CellFactory: name 自动充满 + brokerId/brokerRole 居右
+        // Broker 列表 — 自定义 CellFactory: name 自动充满 + brokerId/brokerRole 居右，并随选中态切换文字颜色
         leftList.setCellFactory(lv -> new ListCell<String>() {
+            private final HBox row;
+            private final Label nameLbl, idLbl, roleLbl;
+            private String currentRole = "--";
+
+            {
+                row = new HBox(6); row.setAlignment(Pos.CENTER_LEFT);
+                nameLbl = new Label(); nameLbl.setMinWidth(0); nameLbl.setTextOverrun(javafx.scene.control.OverrunStyle.ELLIPSIS);
+                idLbl = new Label(); idLbl.setMinWidth(28); idLbl.setMaxWidth(28); idLbl.setAlignment(Pos.CENTER_RIGHT);
+                roleLbl = new Label(); roleLbl.setMinWidth(50); roleLbl.setMaxWidth(50); roleLbl.setAlignment(Pos.CENTER);
+                Region spring = new Region(); HBox.setHgrow(spring, Priority.ALWAYS);
+                row.getChildren().addAll(nameLbl, spring, idLbl, roleLbl);
+                selectedProperty().addListener((o, ov, v) -> updateStyle());
+            }
+
             @Override protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) { setGraphic(null); setText(null); return; }
-                // 解析: "brokerName (brokerAddr)"
                 String bName = item.contains(" (") ? item.split(" \\(")[0] : item;
                 String bAddr = item.contains("(") ? item.replaceAll(".*\\((.*?)\\).*", "$1") : item;
-                // 从缓存查找 brokerId/brokerRole
-                String bId = "--"; String bRole = "--";
+                String bId = "--"; currentRole = "--";
                 for (Map<String,Object> b : brokerDataCache) {
                     if (bName.equals(String.valueOf(b.get("name"))) && bAddr.equals(String.valueOf(b.get("brokerAddr")))) {
-                        bId = String.valueOf(b.get("brokerId")); bRole = String.valueOf(b.get("brokerRole")); break;
+                        bId = String.valueOf(b.get("brokerId")); currentRole = String.valueOf(b.get("brokerRole")); break;
                     }
                 }
-                HBox row = new HBox(6); row.setAlignment(Pos.CENTER_LEFT);
-                Label nameLbl = new Label(bName); nameLbl.setStyle("-fx-text-fill: #334155; -fx-font-size: 13px; -fx-font-weight: 500;");
-                nameLbl.setMinWidth(0); nameLbl.setTextOverrun(javafx.scene.control.OverrunStyle.ELLIPSIS);
-                Label idLbl = new Label(bId); idLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; -fx-alignment: CENTER_RIGHT;");
-                idLbl.setMinWidth(28); idLbl.setMaxWidth(28);
-                Label roleLbl = new Label(bRole); roleLbl.setStyle("-fx-background-color: " + (bRole.equals("MASTER") ? S_SUCCESS_BG : N_100) + "; -fx-text-fill: " + (bRole.equals("MASTER") ? "#047857" : N_500) + "; -fx-font-size: 9px; -fx-background-radius: 4; -fx-padding: 2px 6px; -fx-font-weight: bold; -fx-alignment: CENTER;");
-                roleLbl.setMinWidth(50); roleLbl.setMaxWidth(50);
-                Region spring = new Region(); HBox.setHgrow(spring, Priority.ALWAYS);
-                row.getChildren().addAll(nameLbl, spring, idLbl, roleLbl);
+                nameLbl.setText(bName); idLbl.setText(bId); roleLbl.setText(currentRole);
+                updateStyle();
                 setGraphic(row); setText(null);
+            }
+
+            private void updateStyle() {
+                boolean sel = isSelected();
+                String nameFg = sel ? "#ffffff" : "#334155";
+                String idFg   = sel ? "rgba(255,255,255,0.85)" : "#94a3b8";
+                String roleBg, roleFg;
+                if (sel) { roleBg = "rgba(255,255,255,0.22)"; roleFg = "#ffffff"; }
+                else if ("MASTER".equals(currentRole)) { roleBg = S_SUCCESS_BG; roleFg = "#047857"; }
+                else { roleBg = N_100; roleFg = N_500; }
+                nameLbl.setStyle("-fx-text-fill: " + nameFg + "; -fx-font-size: 13px; -fx-font-weight: " + (sel ? "bold" : "500") + ";");
+                idLbl.setStyle("-fx-text-fill: " + idFg + "; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; -fx-alignment: CENTER_RIGHT;");
+                roleLbl.setStyle("-fx-background-color: " + roleBg + "; -fx-text-fill: " + roleFg + "; -fx-font-size: 9px; -fx-background-radius: 4; -fx-padding: 2px 6px; -fx-font-weight: bold; -fx-alignment: CENTER;");
             }
         });
         detailTabs.getTabs().clear();
@@ -1145,39 +1163,49 @@ public class MainApp extends Application {
         sendBtn.setOnAction(e -> showSendMessageDialog());
         topicBtns.getChildren().add(sendBtn);
 
-        // Topic 列表 — name 自动充满 + TotalMessage/类型 居右
+        // Topic 列表 — name 自动充满 + TotalMessage/类型 居右，并随选中态切换颜色
         topicTotalMessages.clear();
         leftList.setCellFactory(lv -> new ListCell<String>() {
+            private final HBox row;
+            private final Label nameLbl, msgLbl, tagLbl;
+            private String currentType = "";
+
+            {
+                row = new HBox(6); row.setAlignment(Pos.CENTER_LEFT);
+                nameLbl = new Label(); nameLbl.setMinWidth(0); nameLbl.setTextOverrun(javafx.scene.control.OverrunStyle.ELLIPSIS);
+                msgLbl = new Label(); msgLbl.setMinWidth(60); msgLbl.setMaxWidth(60); msgLbl.setAlignment(Pos.CENTER_RIGHT);
+                tagLbl = new Label(); tagLbl.setMinWidth(46); tagLbl.setMaxWidth(46); tagLbl.setAlignment(Pos.CENTER);
+                Region spring = new Region(); HBox.setHgrow(spring, Priority.ALWAYS);
+                row.getChildren().addAll(nameLbl, spring, msgLbl);
+                selectedProperty().addListener((o, ov, v) -> updateStyle());
+            }
+
             @Override protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty || item == null) { setGraphic(null); setText(null); return; }
-                String type = getTopicType(item);
+                currentType = getTopicType(item);
                 String totalMsg = topicTotalMessages.containsKey(item) ? formatNumber(topicTotalMessages.get(item)) : "--";
-                HBox row = new HBox(6); row.setAlignment(Pos.CENTER_LEFT);
-                Label name = new Label(item);
-                name.setStyle("-fx-text-fill: #334155; -fx-font-size: 13px;");
-                name.setMinWidth(0); name.setTextOverrun(javafx.scene.control.OverrunStyle.ELLIPSIS);
-                // TotalMessage 居右
-                Label msgLbl = new Label(totalMsg);
-                msgLbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; -fx-alignment: CENTER_RIGHT;");
-                msgLbl.setMinWidth(60); msgLbl.setMaxWidth(60);
-                Region spring = new Region(); HBox.setHgrow(spring, Priority.ALWAYS);
-                row.getChildren().addAll(name, spring, msgLbl);
-                // 类型标签居右
-                if (!type.isEmpty()) {
-                    Label tag = new Label(type);
-                    String tagBg, tagFg;
-                    switch (type) {
-                        case "SYSTEM": tagBg = S_ERROR_BG; tagFg = "#b91c1c"; break;
-                        case "RETRY":  tagBg = S_WARNING_BG; tagFg = "#b45309"; break;
-                        case "DLQ":    tagBg = N_100; tagFg = N_500; break;
-                        default:       tagBg = N_100; tagFg = N_500; break;
-                    }
-                    tag.setStyle("-fx-background-color: " + tagBg + "; -fx-text-fill: " + tagFg + "; -fx-font-size: 9px; -fx-background-radius: 4; -fx-padding: 2px 6px; -fx-font-weight: bold; -fx-alignment: CENTER;");
-                    tag.setMinWidth(46); tag.setMaxWidth(46);
-                    row.getChildren().add(tag);
-                }
+                nameLbl.setText(item); msgLbl.setText(totalMsg); tagLbl.setText(currentType);
+                if (!currentType.isEmpty() && !row.getChildren().contains(tagLbl)) row.getChildren().add(tagLbl);
+                else if (currentType.isEmpty()) row.getChildren().remove(tagLbl);
+                updateStyle();
                 setGraphic(row); setText(null);
+            }
+
+            private void updateStyle() {
+                boolean sel = isSelected();
+                String nameFg = sel ? "#ffffff" : "#334155";
+                String msgFg  = sel ? "rgba(255,255,255,0.85)" : "#94a3b8";
+                String tagBg, tagFg;
+                if (sel) { tagBg = "rgba(255,255,255,0.22)"; tagFg = "#ffffff"; }
+                else switch (currentType) {
+                    case "SYSTEM": tagBg = S_ERROR_BG; tagFg = "#b91c1c"; break;
+                    case "RETRY":  tagBg = S_WARNING_BG; tagFg = "#b45309"; break;
+                    default:       tagBg = N_100; tagFg = N_500; break;
+                }
+                nameLbl.setStyle("-fx-text-fill: " + nameFg + "; -fx-font-size: 13px; -fx-font-weight: " + (sel ? "bold" : "normal") + ";");
+                msgLbl.setStyle("-fx-text-fill: " + msgFg + "; -fx-font-size: 11px; -fx-font-family: 'JetBrains Mono','SF Mono',monospace; -fx-alignment: CENTER_RIGHT;");
+                tagLbl.setStyle("-fx-background-color: " + tagBg + "; -fx-text-fill: " + tagFg + "; -fx-font-size: 9px; -fx-background-radius: 4; -fx-padding: 2px 6px; -fx-font-weight: bold; -fx-alignment: CENTER;");
             }
         });
 
@@ -1984,10 +2012,18 @@ public class MainApp extends Application {
 
         // ─── 消息列表 + 消息表格 ──────────
         SplitPane split = new SplitPane(); split.setOrientation(javafx.geometry.Orientation.HORIZONTAL); split.setDividerPositions(0.35);
-        ListView<String> msgList = new ListView<>(); msgList.getStyleClass().add("msg-list"); msgList.setPlaceholder(new Label("点击「加载」按钮获取消息"));
+        // 居中的空数据提示占位符
+        java.util.function.Supplier<javafx.scene.Node> emptyPlaceholder = () -> {
+            Label lbl = new Label("没有符合条件的记录");
+            lbl.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 12px;");
+            StackPane pane = new StackPane(lbl); pane.setAlignment(Pos.CENTER);
+            return pane;
+        };
+
+        ListView<String> msgList = new ListView<>(); msgList.getStyleClass().add("msg-list"); msgList.setPlaceholder(emptyPlaceholder.get());
 
         // ─── 消息表格 ────────────────────
-        TableView<Map<String,Object>> msgTable = new TableView<>(); msgTable.getStyleClass().add("table-view"); msgTable.setPlaceholder(new Label("点击「加载」按钮获取消息"));
+        TableView<Map<String,Object>> msgTable = new TableView<>(); msgTable.getStyleClass().add("table-view"); msgTable.setPlaceholder(emptyPlaceholder.get());
         String[] msgCols = {"msgId","uniqKey","brokerName","queueId","queueOffset","body","bodySize","storeTimestamp","keys","tags"};
         TableColumn<Map<String,Object>,?> bodyCol = null;
         for (int i = 0; i < msgCols.length; i++) {
@@ -2260,7 +2296,6 @@ public class MainApp extends Application {
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
                             msgTable.getItems().setAll(msgs);
-                            if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                             bottomStatusBar.setText("Offset " + offsetVal + " → 消息数: " + msgs.size());
                         });
                     } catch (Exception ex) {
@@ -2313,7 +2348,6 @@ public class MainApp extends Application {
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
                             msgTable.getItems().setAll(msgs);
-                            if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                             bottomStatusBar.setText(sdf.format(new Date(tsVal)) + " → 消息数: " + msgs.size());
                         });
@@ -2345,8 +2379,6 @@ public class MainApp extends Application {
                             Platform.runLater(() -> {
                                 msgList.getItems().setAll(msgId);
                                 msgTable.getItems().setAll(msgData);
-                                msgList.getSelectionModel().select(0);
-                                showMsg(found, jsonArea, fmtBox.getValue(), m1,m2,m3,m4);
                                 bottomStatusBar.setText("找到消息: " + msgId);
                             });
                         } else {
@@ -2385,7 +2417,6 @@ public class MainApp extends Application {
                         Platform.runLater(() -> {
                             msgList.getItems().setAll(ids);
                             msgTable.getItems().setAll(msgs);
-                            if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                             bottomStatusBar.setText("Key " + msgKey + " → 消息数: " + msgs.size());
                         });
                     } catch (Exception ex) {
@@ -2408,7 +2439,6 @@ public class MainApp extends Application {
                     Platform.runLater(() -> {
                         msgList.getItems().setAll(ids);
                         msgTable.getItems().setAll(msgs);
-                        if (!ids.isEmpty()) { msgList.getSelectionModel().select(0); showMsg(msgs.get(0), jsonArea, fmtBox.getValue(), m1,m2,m3,m4); }
                         bottomStatusBar.setText(mode + " → 消息数: " + msgs.size());
                     });
                 } catch (Exception ex) {
