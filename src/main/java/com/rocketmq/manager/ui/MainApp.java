@@ -1982,6 +1982,7 @@ public class MainApp extends Application {
         // ─── 消息表格 ────────────────────
         TableView<Map<String,Object>> msgTable = new TableView<>(); msgTable.getStyleClass().add("table-view"); msgTable.setPlaceholder(new Label("点击「加载」按钮获取消息"));
         String[] msgCols = {"msgId","uniqKey","brokerName","queueId","queueOffset","body","bodySize","storeTimestamp","keys","tags"};
+        TableColumn<Map<String,Object>,?> bodyCol = null;
         for (int i = 0; i < msgCols.length; i++) {
             String c = msgCols[i];
             String header;
@@ -2009,13 +2010,27 @@ public class MainApp extends Application {
                 }
                 return new SimpleStringProperty(val != null ? val.toString() : "");
             });
-            if (c.equals("msgId")) { col.setPrefWidth(180); }
-            else if (c.equals("uniqKey")) { col.setPrefWidth(180); }
-            else if (c.equals("body")) { col.setPrefWidth(260); }
-            else if (c.equals("storeTimestamp")) { col.setPrefWidth(140); }
-            else if (c.equals("brokerName")) { col.setPrefWidth(100); }
-            else { col.setPrefWidth(80); }
+            if (c.equals("msgId")) { col.setPrefWidth(180); col.setMinWidth(120); }
+            else if (c.equals("uniqKey")) { col.setPrefWidth(180); col.setMinWidth(120); }
+            else if (c.equals("body")) { col.setPrefWidth(260); col.setMinWidth(100); }
+            else if (c.equals("storeTimestamp")) { col.setPrefWidth(140); col.setMinWidth(120); }
+            else if (c.equals("brokerName")) { col.setPrefWidth(100); col.setMinWidth(80); }
+            else { col.setPrefWidth(80); col.setMinWidth(60); }
+            if (c.equals("body")) bodyCol = col;
             msgTable.getColumns().add(col);
+        }
+        // MessageBody 列自动充满剩余空间
+        if (bodyCol != null) {
+            final TableColumn<Map<String,Object>,?> bodyColumnRef = bodyCol;
+            msgTable.widthProperty().addListener((obs, oldW, newW) -> {
+                double used = 0;
+                for (TableColumn<Map<String,Object>,?> col : msgTable.getColumns()) {
+                    if (col != bodyColumnRef) used += col.getWidth();
+                }
+                double remaining = newW.doubleValue() - used - 4; // 4px 滚动条/边距余量
+                if (remaining < bodyColumnRef.getMinWidth()) remaining = bodyColumnRef.getMinWidth();
+                bodyColumnRef.setPrefWidth(remaining);
+            });
         }
 
         // StackPane 包裹列表和表格，切换显示
